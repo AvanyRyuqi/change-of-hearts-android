@@ -25,6 +25,9 @@ Android-only additions on top of the desktop handler (server.py stays untouched)
   * Battle ranks (Baton Pass per member, Technical rank, see core/battle.py): every loaded-save
     payload gets a "battle" key, and POST /api/save writes it back (main copy + mirror) just
     before the stock handler runs. GET / also injects /battle-ui.js, the card in Daily Life.
+  * Party Configuration (the 4-member Line-Up, see core/lineup.py): every loaded-save payload
+    gets a "lineup" key, and POST /api/save writes it back (main copy + mirror) when it changed.
+    GET / also injects /lineup-ui.js, the card in Velvet Room & Party.
   * Unknown POST paths now get a 404 instead of a silently dropped connection.
   * Upload file names lose "(" and ")" - server.py builds "Uploaded (name)" and
     later strips every ")" to recover the name, which mangles "DATA (1).DAT".
@@ -66,9 +69,10 @@ def start(root: str, tmp_dir: str, token: str) -> int:
 
         import server as web_server  # heavy: builds the reference tables
         from core.battle import get_battle_ranks, set_battle_ranks
+        from core.lineup import get_lineup, set_lineup
 
-        # Add "battle" to every loaded-save payload (/api/load, /api/load-upload, /api/inspect)
-        # without editing server.py. Wrapped once, even if start() runs again after stop().
+        # Add "battle" and "lineup" to every loaded-save payload (/api/load, /api/load-upload,
+        # /api/inspect) without editing server.py. Wrapped once, even if start() runs again after stop().
         if not getattr(web_server._build_loaded_save_payload, "_battle_wrapped", False):
             _stock_payload = web_server._build_loaded_save_payload
 
@@ -79,6 +83,12 @@ def start(root: str, tmp_dir: str, token: str) -> int:
                     if battle:
                         resp["battle"] = battle
                 except Exception:  # noqa: BLE001 - an optional card must never break loading a save
+                    pass
+                try:
+                    lineup = get_lineup(editor)
+                    if lineup:
+                        resp["lineup"] = lineup
+                except Exception:  # noqa: BLE001 - same: the Line-Up card is optional
                     pass
                 return resp
 
@@ -171,6 +181,8 @@ def start(root: str, tmp_dir: str, token: str) -> int:
                         html = html.replace("</body>", feature_tag + "</body>", 1)
                 if (static / "battle-ui.js").is_file() and "/battle-ui.js" not in html:
                     html = html.replace("</body>", '<script src="/battle-ui.js?v=1"></script>\n</body>', 1)
+                if (static / "lineup-ui.js").is_file() and "/lineup-ui.js" not in html:
+                    html = html.replace("</body>", '<script src="/lineup-ui.js?v=1"></script>\n</body>', 1)
                 body = html.encode("utf-8")
                 self.send_response(200)
                 self.send_header("Content-type", "text/html; charset=utf-8")
@@ -215,19 +227,36 @@ def start(root: str, tmp_dir: str, token: str) -> int:
                 self.rfile = io.BytesIO(body)
 
             def _apply_battle_ranks(self):
-                """Write the posted Baton Pass / Technical ranks into the open save, then replay the body.
+                """Write the posted Baton Pass / Technical ranks and Line-Up into the open save, then replay the body.
 
                 Runs right before the stock /api/save, which applies everything else and signs the file.
+                Each part is independent: a bad "battle" or "lineup" value never blocks the other or the save.
                 """
                 body = self._read_body()
                 try:
-                    battle = json.loads(body.decode("utf-8")).get("battle")
+                    posted = json.loads(body.decode("utf-8"))
+                except Exception:
+                    posted = None  # the stock handler reports whatever is wrong with the body
+                if isinstance(posted, dict):
                     with _state_lock:
                         editor = web_server.CURRENT_EDITOR
-                        if isinstance(battle, dict) and editor is not None:
-                            set_battle_ranks(editor, battle.get("baton"), battle.get("technical"))
-                except Exception:
-                    pass  # the stock handler reports whatever is wrong with the body
+                        if editor is not None:
+                            try:
+                                battle = posted.get("battle")
+                                if isinstance(battle, dict):
+                                    set_battle_ranks(editor, battle.get("baton"), battle.get("technical"))
+                            except Exception:  # noqa: BLE001
+                                pass
+                            try:
+                                lineup = posted.get("lineup")
+                                members = lineup.get("members") if isinstance(lineup, dict) else None
+                                current = (get_lineup(editor) or {}).get("members")
+                                # Only write when the user changed it: rewriting an unchanged Line-Up would
+                                # also overwrite a mirror the game left different.
+                                if isinstance(members, list) and current and members != current:
+                                    set_lineup(editor, members)
+                            except Exception:  # noqa: BLE001
+                                pass
                 self.rfile = io.BytesIO(body)
 
             def _stateless(self, path):
