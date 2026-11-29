@@ -285,3 +285,18 @@
     document.body.dataset.stage = stage;
   });
 })();
+
+/* ---------- 12. VELVET ROOM LAYER (velvet.css + velvet.js) ----------
+   Dimuat dinamis supaya index.html tidak perlu diubah. Kalau file gagal dimuat,
+   UI lama tetap jalan seperti biasa. */
+(function () {
+  try {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = '/velvet.css?v=1';
+    document.head.appendChild(l);
+    var s = document.createElement('script');
+    s.src = '/velvet.js?v=1';
+    document.body.appendChild(s);
+  } catch (err) { console.warn('[velvet-loader]', err); }
+})();
