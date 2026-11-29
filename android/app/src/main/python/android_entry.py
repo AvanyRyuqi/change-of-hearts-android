@@ -28,6 +28,8 @@ Android-only additions on top of the desktop handler (server.py stays untouched)
   * Party Configuration (the 4-member Line-Up, see core/lineup.py): every loaded-save payload
     gets a "lineup" key, and POST /api/save writes it back (main copy + mirror) when it changed.
     GET / also injects /lineup-ui.js, the card in Velvet Room & Party.
+  * GET / also injects /coh-extras.css and /coh-extras.js: themes + background effects (light/normal/epic),
+    confidant card tilt, and automatic cleanup of old save backups (named snapshots are never removed).
   * Unknown POST paths now get a 404 instead of a silently dropped connection.
   * Upload file names lose "(" and ")" - server.py builds "Uploaded (name)" and
     later strips every ")" to recover the name, which mangles "DATA (1).DAT".
@@ -183,6 +185,10 @@ def start(root: str, tmp_dir: str, token: str) -> int:
                     html = html.replace("</body>", '<script src="/battle-ui.js?v=1"></script>\n</body>', 1)
                 if (static / "lineup-ui.js").is_file() and "/lineup-ui.js" not in html:
                     html = html.replace("</body>", '<script src="/lineup-ui.js?v=1"></script>\n</body>', 1)
+                if (static / "coh-extras.js").is_file() and "/coh-extras.js" not in html:
+                    if (static / "coh-extras.css").is_file():
+                        html = html.replace("</head>", '<link rel="stylesheet" href="/coh-extras.css?v=1">\n</head>', 1)
+                    html = html.replace("</body>", '<script src="/coh-extras.js?v=1"></script>\n</body>', 1)
                 body = html.encode("utf-8")
                 self.send_response(200)
                 self.send_header("Content-type", "text/html; charset=utf-8")
