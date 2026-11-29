@@ -1,0 +1,279 @@
+/* =========================================================================
+   velvet.css — lapisan "Velvet Room". Dimuat SETELAH p5r-ui.css (lewat ui-redesign.js).
+   Aditif: tidak mengubah id / class yang dipakai app.js.
+   Mode LITE (body.fx-lite) = tanpa animasi berat, latar hitam pekat (hemat baterai AMOLED).
+   ========================================================================= */
+
+:root {
+  --vr-navy: #0a1a5c;
+  --vr-navy-2: #050b24;
+  --vr-check-a: #0d1f66;
+  --vr-check-b: #dfe6ff;
+  --vr-gold: #e0be6a;
+  --season: var(--p5-crimson);
+}
+
+/* ---------- 1. TEMA BULAN (ikut kalender save) ---------- */
+body[data-month="4"]  { --season: #ff9ec4; }
+body[data-month="5"]  { --season: #5ddc7a; }
+body[data-month="6"]  { --season: #5cc8ff; }
+body[data-month="7"]  { --season: #ffd23f; }
+body[data-month="8"]  { --season: #ff8a3d; }
+body[data-month="9"]  { --season: #e0a14a; }
+body[data-month="10"] { --season: #e8642c; }
+body[data-month="11"] { --season: #d9573a; }
+body[data-month="12"] { --season: #bfe6ff; }
+body[data-month="1"]  { --season: #9ec9ff; }
+body[data-month="2"]  { --season: #b79cff; }
+body[data-month="3"]  { --season: #ffb7d5; }
+
+/* ---------- 2. TEMA LOKASI (ikut tab aktif) ---------- */
+body { --loc-bg: linear-gradient(180deg, #14233f 0%, #0b1426 55%, #07070b 100%); --loc-dot: rgba(120, 190, 255, .10); }
+body[data-stage="daily_life"],
+body[data-stage="run_planner"] { --loc-bg: linear-gradient(180deg, #16294a 0%, #0b1426 55%, #07070b 100%); --loc-dot: rgba(120, 190, 255, .10); } /* Shibuya, siang */
+body[data-stage="confidants"]  { --loc-bg: linear-gradient(180deg, #24121f 0%, #120a14 55%, #07070b 100%); --loc-dot: rgba(255, 170, 70, .10); }  /* Yongen-Jaya, malam */
+body[data-stage="velvet_room"],
+body[data-stage="compendium"]  { --loc-bg: linear-gradient(180deg, #08185e 0%, #040a2a 60%, #02040f 100%); --loc-dot: rgba(80, 120, 255, .13); } /* Velvet Room */
+body[data-stage="inventory"],
+body[data-stage="god_presets"] { --loc-bg: linear-gradient(180deg, #2a1d05 0%, #130d05 55%, #08060a 100%); --loc-dot: rgba(255, 200, 60, .11); }  /* Palace */
+body[data-stage="rescue_vault"]{ --loc-bg: linear-gradient(180deg, #2a0006 0%, #12000a 55%, #050003 100%); --loc-dot: rgba(227, 21, 0, .14); }    /* Mementos */
+body[data-stage="run_planner"] { --stage-accent: var(--season); }
+
+body::before {
+  background:
+    radial-gradient(circle, var(--loc-dot) 1.2px, transparent 1.6px) 0 0 / 14px 14px,
+    var(--loc-bg) !important;
+  transition: background .4s;
+}
+body::after { background: linear-gradient(180deg, var(--season), rgba(0, 0, 0, 0) 70%) !important; opacity: .14; }
+.p5-top-strip { border-bottom-color: var(--season); }
+.p5-save-deck { border-top-color: var(--season); }
+
+/* ---------- 3. DEKOR MUSIMAN (ringan: 14 partikel, di belakang panel) ---------- */
+.vr-decor { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.vr-decor i {
+  position: absolute; top: -8vh; left: var(--x); width: var(--z); height: var(--z);
+  background: var(--season); opacity: 0; will-change: transform, opacity;
+  animation: vr-fall var(--s) linear var(--d) infinite;
+}
+body:not([data-month]) .vr-decor, body[data-month=""] .vr-decor { display: none; }
+.vr-decor[data-kind="petal"] i { border-radius: 70% 0 70% 0; }
+.vr-decor[data-kind="leaf"] i  { border-radius: 0 80% 0 80%; }
+.vr-decor[data-kind="rain"] i  { width: 2px; height: calc(var(--z) * 3); border-radius: 2px; --s2: .9s; animation-duration: calc(var(--s) * .22); --dx: -4vw; }
+.vr-decor[data-kind="snow"] i  { border-radius: 50%; --z2: 1; }
+.vr-decor[data-kind="glint"] i { border-radius: 50%; filter: blur(1px); top: auto; bottom: -8vh; animation-name: vr-rise; }
+@keyframes vr-fall {
+  0%   { transform: translate3d(0, -8vh, 0) rotate(0); opacity: 0; }
+  10%  { opacity: .75; }
+  100% { transform: translate3d(var(--dx, 7vw), 112vh, 0) rotate(300deg); opacity: 0; }
+}
+@keyframes vr-rise {
+  0%   { transform: translate3d(0, 0, 0) scale(.6); opacity: 0; }
+  20%  { opacity: .7; }
+  100% { transform: translate3d(3vw, -108vh, 0) scale(1.1); opacity: 0; }
+}
+
+/* ---------- 4. PINTU SEL = NAVIGASI ---------- */
+@media (min-width: 901px) {
+  .p5-sidebar .p5-nav-item { padding-left: 50px; }
+  .p5-sidebar .p5-nav-item .nav-ico { display: none; }
+  .p5-nav-item::before {
+    content: ''; position: absolute; left: 12px; top: 7px; bottom: 7px; width: 24px;
+    border-top: 3px solid currentColor; border-bottom: 3px solid currentColor;
+    background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 6px);
+    opacity: .45; transform: skew(10deg); transition: opacity .15s;
+  }
+  .p5-nav-item.active::before { opacity: .9; }
+}
+@media (max-width: 900px) {
+  .p5-nav-item::before {
+    content: ''; position: absolute; top: 7px; left: 50%; width: 32px; height: 30px; transform: translateX(-50%);
+    border: 2px solid currentColor; border-bottom-width: 0; border-radius: 14px 14px 0 0;
+    background: repeating-linear-gradient(90deg, transparent 0 5px, currentColor 5px 6px);
+    opacity: .22; pointer-events: none; transition: opacity .2s, box-shadow .2s;
+  }
+  .p5-nav-item .nav-ico { position: relative; z-index: 1; }
+  .p5-nav-item.active::before { opacity: .65; box-shadow: 0 0 14px var(--p5-cyan); }
+  body[data-stage="run_planner"] .nav-more-btn { color: #fff; background: linear-gradient(180deg, rgba(227, 21, 0, .35), transparent); }
+  body[data-stage="run_planner"] .nav-more-btn svg { color: var(--p5-cyan); }
+}
+
+/* ---------- 5. VELVET ROOM HUB (Igor + lantai kotak-kotak + pintu sel) ---------- */
+.vr-scene {
+  position: relative; margin-bottom: var(--gap); padding: 10px 10px 0; overflow: hidden; counter-reset: door;
+  background: linear-gradient(180deg, #0a1a5c 0%, #060f38 60%, #050b24 100%);
+  border: 2px solid #000; box-shadow: 6px 6px 0 #000, inset 0 0 0 1px rgba(224, 190, 106, .35);
+}
+.vr-cap { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 2px 6px 0; font-family: var(--font-p5); letter-spacing: 2px; font-size: 18px; color: var(--vr-gold); text-shadow: 2px 2px 0 #000; }
+.vr-cap small { font: 800 10px var(--font-body); letter-spacing: 1px; color: #8fa0e0; }
+.vr-igor { position: relative; z-index: 1; height: 150px; display: flex; justify-content: center; align-items: flex-end; margin-bottom: -6px; }
+.vr-igor img { height: 100%; width: auto; object-fit: contain; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .9)); animation: vr-breathe 5s ease-in-out infinite; }
+@keyframes vr-breathe { 50% { transform: translateY(-3px) scale(1.01); } }
+.vr-floor {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 58%; z-index: 0; overflow: hidden; perspective: 320px; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to top, #000 35%, transparent); mask-image: linear-gradient(to top, #000 35%, transparent);
+}
+.vr-floor::before {
+  content: ''; position: absolute; left: -60%; right: -60%; bottom: -12%; height: 210%;
+  background: repeating-conic-gradient(var(--vr-check-a) 0 25%, var(--vr-check-b) 0 50%) 0 0 / 76px 76px;
+  transform: rotateX(62deg); transform-origin: 50% 100%; opacity: .55;
+  animation: vr-floor 18s linear infinite;
+}
+@keyframes vr-floor { to { background-position: 0 76px; } }
+
+.vr-scene .hub-tiles { position: relative; z-index: 2; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 8px 4px 22px; }
+.vr-scene .hub-tile {
+  aspect-ratio: 3 / 4; align-items: center; justify-content: flex-end; text-align: center; padding: 8px 6px 10px;
+  background: linear-gradient(180deg, #111c4a, #070b22); border: 3px solid #000;
+  box-shadow: inset 0 0 0 2px rgba(224, 190, 106, .28), 4px 6px 0 #000; counter-increment: door;
+}
+.vr-scene .hub-tile::before {
+  content: ''; position: absolute; left: 12%; right: 12%; top: 9%; bottom: 40%;
+  border-top: 5px solid #8f9bd0; border-bottom: 5px solid #8f9bd0;
+  background: repeating-linear-gradient(90deg, #8f9bd0 0 4px, transparent 4px 13px); opacity: .5; transition: opacity .2s, filter .2s;
+}
+.vr-scene .hub-tile:hover::before { opacity: .95; filter: drop-shadow(0 0 8px var(--tc)); }
+.vr-scene .hub-tile svg { position: relative; z-index: 1; width: 22px; height: 22px; margin-bottom: 2px; }
+.vr-scene .hub-tile b { position: relative; z-index: 1; font-size: 16px; letter-spacing: 1px; }
+.vr-scene .hub-tile b::before { content: counter(door, decimal-leading-zero) " "; color: var(--tc); font-size: 11px; vertical-align: 2px; }
+.vr-scene .hub-tile span { position: relative; z-index: 1; font-size: 9.5px; line-height: 1.25; }
+@media (max-width: 900px) {
+  .vr-igor { height: 120px; }
+  .vr-scene .hub-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .vr-scene .hub-tile { aspect-ratio: 3 / 3.6; }
+  .vr-scene .hub-tile span { display: none; }
+}
+
+/* ---------- 6. TRANSISI WIPE DIAGONAL ---------- */
+.vr-wipe { position: fixed; inset: 0; z-index: 9990; pointer-events: none; overflow: hidden; visibility: hidden; }
+.vr-wipe.run { visibility: visible; }
+.vr-wipe i { position: absolute; top: -10%; bottom: -10%; left: -60%; width: 220%; transform: translateX(-110%) skewX(-22deg); }
+.vr-wipe i:nth-child(1) { background: #000; }
+.vr-wipe i:nth-child(2) { background: var(--p5-crimson); }
+.vr-wipe i:nth-child(3) { background: #fff; }
+.vr-wipe.run i { animation: vr-wipe .56s cubic-bezier(.7, 0, .3, 1) both; }
+.vr-wipe.run i:nth-child(2) { animation-delay: .045s; }
+.vr-wipe.run i:nth-child(1) { animation-delay: .09s; }
+@keyframes vr-wipe {
+  0%   { transform: translateX(-110%) skewX(-22deg); }
+  42%, 58% { transform: translateX(0) skewX(-22deg); }
+  100% { transform: translateX(110%) skewX(-22deg); }
+}
+
+/* ---------- 7. KARTU PERSONA HOLOGRAFIK ---------- */
+.vr-hero { align-items: center; }
+.vr-hero .persona-hero-art { display: none; }
+.vr-card { flex: none; width: 176px; aspect-ratio: 5 / 7; perspective: 700px; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+.vr-card:focus-visible .vr-face { box-shadow: 0 0 0 3px var(--p5-cyan); }
+.vr-tilt { width: 100%; height: 100%; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .12s linear; }
+.vr-flip { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .55s var(--ease-snap); }
+.vr-card.flipped .vr-flip { transform: rotateY(180deg); }
+.vr-face {
+  position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  border: 3px solid #000; box-shadow: 0 10px 26px rgba(0, 0, 0, .7), 0 0 22px rgba(61, 123, 255, .25);
+  background: radial-gradient(circle at 50% 32%, #2b3f9a, #0a1240 55%, #04081e 100%);
+}
+.vr-face::before { content: ''; position: absolute; inset: 6px; border: 2px solid var(--vr-gold); pointer-events: none; opacity: .85; z-index: 3; }
+.vr-front { z-index: 2; }
+.vr-arc { position: absolute; left: 11px; top: 11px; z-index: 4; display: flex; flex-direction: column; align-items: center; min-width: 38px; padding: 3px 5px 4px; background: rgba(0, 0, 0, .65); border: 1px solid var(--vr-gold); font-family: var(--font-p5); line-height: 1; color: var(--vr-gold); }
+.vr-arc b { font-weight: 400; font-size: 20px; letter-spacing: 1px; }
+.vr-arc span { font: 800 7.5px var(--font-body); letter-spacing: .6px; text-transform: uppercase; margin-top: 2px; color: #fff; max-width: 52px; text-align: center; }
+.vr-art { position: absolute; inset: 26px 12px 44px; display: grid; place-items: center; z-index: 1; }
+.vr-art img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .9)); }
+.vr-card.no-art .vr-art img { display: none; }
+.vr-plate { position: absolute; left: 11px; right: 11px; bottom: 11px; z-index: 4; display: flex; align-items: baseline; justify-content: space-between; gap: 6px; padding: 4px 8px; background: linear-gradient(90deg, rgba(0, 0, 0, .8), rgba(0, 0, 0, .55)); border-top: 2px solid var(--p5-crimson); }
+.vr-name { font-family: var(--font-p5); font-size: 17px; letter-spacing: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 1px 1px 0 #000; }
+.vr-lv { flex: none; font: 900 10px var(--font-body); color: var(--vr-gold); letter-spacing: .5px; }
+.vr-foil, .vr-glare { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.vr-foil {
+  background: linear-gradient(115deg, transparent 18%, rgba(255, 0, 150, .38) 32%, rgba(0, 220, 255, .38) 44%, rgba(255, 230, 0, .38) 56%, transparent 72%);
+  background-size: 240% 240%; background-position: var(--mx, 50%) var(--my, 50%); mix-blend-mode: color-dodge; opacity: .5;
+}
+.vr-glare { background: radial-gradient(circle at var(--mx, 50%) var(--my, 30%), rgba(255, 255, 255, .32), transparent 48%); mix-blend-mode: overlay; }
+.vr-back { transform: rotateY(180deg); padding: 14px 12px 12px; display: flex; flex-direction: column; gap: 6px; background: linear-gradient(160deg, #0c1650, #04081e); }
+.vr-back-head { position: relative; z-index: 4; display: flex; justify-content: space-between; align-items: baseline; gap: 6px; padding-bottom: 4px; border-bottom: 1px solid var(--vr-gold); font-family: var(--font-p5); font-size: 16px; letter-spacing: 1px; }
+.vr-back-head > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vr-back-head small { flex: none; font: 800 9px var(--font-body); color: var(--vr-gold); }
+.vr-skills { position: relative; z-index: 4; list-style: none; display: flex; flex-direction: column; gap: 3px; flex: 1; min-height: 0; overflow: hidden; counter-reset: sk; }
+.vr-skills li { counter-increment: sk; display: flex; justify-content: space-between; align-items: baseline; gap: 6px; padding: 2px 6px; background: rgba(0, 0, 0, .45); border-left: 3px solid var(--p5-crimson); font-size: 10.5px; font-weight: 800; line-height: 1.25; }
+.vr-skills li b { font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vr-skills li small { flex: none; font-size: 8.5px; font-weight: 700; color: var(--p5-cyan); }
+.vr-skills li.empty { opacity: .4; border-left-color: #444; }
+.vr-hint { position: relative; z-index: 4; text-align: center; font: 900 8.5px var(--font-body); letter-spacing: 1.4px; color: var(--vr-gold); opacity: .85; }
+@media (max-width: 900px) {
+  .vr-hero { flex-direction: column; }
+  .vr-card { width: min(60vw, 216px); }
+  .vr-hero .persona-hero-body { width: 100%; }
+  .vr-name { font-size: 19px; }
+}
+
+/* ---------- 8. KONTROL FX ---------- */
+.vr-fx { cursor: pointer; font-family: inherit; color: #fff; }
+.vr-fx.lite { color: var(--p5-muted); }
+
+/* ---------- 9. RUN PLANNER (kalender 365 hari + checklist) ---------- */
+.pl-head { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: var(--gap); }
+.pl-stat { background: rgba(0, 0, 0, .4); border: 1px solid var(--line); border-left: 4px solid var(--season); padding: 10px 12px; }
+.pl-stat small { display: block; font-size: 9px; font-weight: 900; letter-spacing: 1.2px; color: var(--p5-muted); }
+.pl-stat b { font-family: var(--font-p5); font-weight: 400; font-size: 26px; letter-spacing: 1px; line-height: 1.1; }
+.pl-bar { grid-column: 1 / -1; height: 8px; background: #0a0a10; border: 1px solid #000; }
+.pl-bar i { display: block; height: 100%; width: 0; background: var(--season); transition: width .4s; }
+.pl-lock { display: flex; align-items: center; gap: 10px; margin-bottom: var(--gap); padding: 10px 12px; background: rgba(0, 0, 0, .4); border: 1px solid var(--line); border-left: 4px solid var(--acc-gold); }
+.pl-lock p { font-size: 11px; color: var(--p5-muted); line-height: 1.45; flex: 1; }
+.pl-lock b { display: block; color: #fff; font-size: 12px; letter-spacing: .5px; }
+.pl-months { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin-bottom: var(--gap); }
+.pl-month { background: rgba(0, 0, 0, .38); border: 1px solid var(--line); border-top: 3px solid var(--season); padding: 10px; }
+.pl-month h4 { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; font-family: var(--font-p5); font-weight: 400; font-size: 18px; letter-spacing: 1.5px; }
+.pl-month h4 small { font: 800 9px var(--font-body); color: var(--p5-muted); letter-spacing: .8px; }
+.pl-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.pl-dow { text-align: center; font-size: 8px; font-weight: 900; color: #6c6c86; padding-bottom: 2px; }
+.pl-day { position: relative; aspect-ratio: 1; display: grid; place-items: center; font-size: 10px; font-weight: 800; background: #12121c; color: #8a8aa6; border: 1px solid transparent; }
+.pl-day.past { opacity: .42; }
+.pl-day.today { background: var(--p5-cyan); color: #000; opacity: 1; }
+.pl-day.has { cursor: pointer; color: #fff; border-color: var(--line-strong); }
+.pl-day.sel { outline: 2px solid #fff; outline-offset: 1px; }
+.pl-day.meet::after, .pl-day.dl::after { content: ''; position: absolute; right: 2px; top: 2px; width: 6px; height: 6px; border-radius: 50%; }
+.pl-day.meet::after { background: var(--acc-lime); }
+.pl-day.dl::after { background: #ff4b4b; }
+.pl-day.meet.dl::after { background: linear-gradient(90deg, var(--acc-lime) 50%, #ff4b4b 50%); }
+.pl-detail { margin-bottom: var(--gap); padding: 12px; background: rgba(0, 0, 0, .45); border: 1px solid var(--line-strong); border-left: 4px solid #fff; font-size: 12px; line-height: 1.55; }
+.pl-detail:empty { display: none; }
+.pl-list { display: flex; flex-direction: column; gap: 6px; }
+.pl-sec { margin: 6px 0 2px; font-family: var(--font-p5); font-size: 16px; letter-spacing: 1.5px; color: var(--season); }
+.pl-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: #0e0e16; border: 1px solid var(--line); border-left: 3px solid var(--acc-lime); }
+.pl-item.dl { border-left-color: #ff4b4b; }
+.pl-item.done { opacity: .5; }
+.pl-item.done .pl-txt { text-decoration: line-through; }
+.pl-item input { width: 20px; height: 20px; flex: none; accent-color: var(--season); }
+.pl-when { flex: none; min-width: 44px; font-family: var(--font-p5); font-size: 17px; letter-spacing: 1px; }
+.pl-txt { flex: 1; min-width: 0; font-size: 12px; font-weight: 700; line-height: 1.35; }
+.pl-txt small { display: block; font-weight: 600; font-size: 10.5px; color: var(--p5-muted); }
+.pl-tag { flex: none; font-size: 9px; font-weight: 900; letter-spacing: .8px; padding: 2px 6px; background: #000; color: var(--acc-lime); }
+.pl-item.dl .pl-tag { color: #ff6b6b; }
+.pl-tag.met { background: var(--acc-lime); color: #000; }
+@media (max-width: 900px) {
+  .pl-head { grid-template-columns: 1fr 1fr; }
+  .pl-head .pl-stat:nth-child(3) { grid-column: 1 / -1; }
+  .pl-months { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Lock aman: sembunyikan kontrol yang melompati cutscene */
+body.safe-lock #stage-confidants .stage-actions { display: none; }
+body.safe-lock #stage-confidants .rank-stepper-btn { opacity: .3; }
+body.safe-lock #stage-confidants .stage-headline::after {
+  content: '🔒 LOCK AMAN AKTIF — rank dikunci supaya cutscene tidak ke-skip'; display: block; margin-top: 8px; font-size: 11px; font-weight: 800; color: var(--acc-gold);
+}
+
+/* ---------- 10. MODE LITE (tanpa animasi berat + AMOLED hitam) ---------- */
+body.fx-lite { --loc-bg: #000; --loc-dot: rgba(255, 255, 255, 0); background: #000; }
+body.fx-lite::after { display: none; }
+body.fx-lite .vr-decor, body.fx-lite .vr-wipe, body.fx-lite .vr-floor { display: none; }
+body.fx-lite .vr-igor img { animation: none; }
+body.fx-lite .vr-scene { background: #050814; }
+body.fx-lite .vr-tilt { transition: none; transform: none; }
+body.fx-lite .vr-flip { transition: transform .15s linear; }
+body.fx-lite .vr-foil { mix-blend-mode: normal; opacity: .12; }
+body.fx-lite .vr-glare { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .vr-decor, .vr-wipe, .vr-floor::before, .vr-igor img { animation: none !important; }
+}
