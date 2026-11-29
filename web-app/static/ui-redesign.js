@@ -300,3 +300,14 @@
     document.body.appendChild(s);
   } catch (err) { console.warn('[velvet-loader]', err); }
 })();
+
+/* ---------- 13. TIDY LAYER (ui-tidy.js) ----------
+   Bar atas ringkas + MENU, search per bagian, rapikan jarak.
+   Hapus blok ini kalau mau kembali ke UI sebelumnya. */
+(function () {
+  try {
+    var s = document.createElement('script');
+    s.src = '/ui-tidy.js?v=1';
+    document.body.appendChild(s);
+  } catch (err) { console.warn('[tidy-loader]', err); }
+})();
