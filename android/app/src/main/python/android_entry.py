@@ -27,7 +27,8 @@ Android-only additions on top of the desktop handler (server.py stays untouched)
     before the stock handler runs. GET / also injects /battle-ui.js, the card in Daily Life.
   * Party Configuration (the 4-member Line-Up, see core/lineup.py): every loaded-save payload
     gets a "lineup" key, and POST /api/save writes it back (main copy + mirror) when it changed.
-    GET / also injects /lineup-ui.js, the card in Velvet Room & Party.
+    The posted lineup may carry "allow_unjoined": true (EXPERIMENTAL) to put characters who have not
+    joined the story yet into slots 2-4. GET / also injects /lineup-ui.js, the card in Velvet Room & Party.
   * GET / also injects /coh-extras.css and /coh-extras.js: themes + background effects (light/normal/epic),
     confidant card tilt, and automatic cleanup of old save backups (named snapshots are never removed).
   * Unknown POST paths now get a 404 instead of a silently dropped connection.
@@ -256,11 +257,13 @@ def start(root: str, tmp_dir: str, token: str) -> int:
                             try:
                                 lineup = posted.get("lineup")
                                 members = lineup.get("members") if isinstance(lineup, dict) else None
+                                # EXPERIMENTAL: the UI toggle "allow characters not unlocked yet".
+                                allow_unjoined = bool(lineup.get("allow_unjoined")) if isinstance(lineup, dict) else False
                                 current = (get_lineup(editor) or {}).get("members")
                                 # Only write when the user changed it: rewriting an unchanged Line-Up would
                                 # also overwrite a mirror the game left different.
                                 if isinstance(members, list) and current and members != current:
-                                    set_lineup(editor, members)
+                                    set_lineup(editor, members, allow_unjoined=allow_unjoined)
                             except Exception:  # noqa: BLE001
                                 pass
                 self.rfile = io.BytesIO(body)
