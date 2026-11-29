@@ -3,848 +3,638 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#E31500">
   <title>PERSONA 5 ROYAL — Phantom Thieves Save System</title>
-  <link rel="stylesheet" href="/app.css?v=20260816c">
-  <link rel="stylesheet" href="/mobile.css?v=1" media="(max-width: 820px)">
+  <link rel="stylesheet" href="/p5r-ui.css?v=2">
   <link rel="icon" type="image/jpeg" href="/assets/joker_avatar.jpg">
 </head>
-<body>
+<body data-stage="daily_life">
 
-  <!-- LEFT SIDEBAR NAVIGATION (Official P5 Style Slanted Bar) -->
+<!-- ======================= ICON SPRITE ======================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3 10h18M8 2v5M16 2v5" stroke="currentColor" stroke-width="2.2"/></symbol>
+    <symbol id="i-mask" viewBox="0 0 24 24"><path d="M2 5q6-2 10 1 4-3 10-1v7q0 7-10 10Q2 19 2 12Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M6 11l3 2 2-3M18 11l-3 2-2-3" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21C5 15.500 2 11.500 2 8.200A5 5 0 0 1 12 6.500 5 5 0 0 1 22 8.200C22 11.500 19 15.500 12 21Z" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M4 8h16l1.500 13h-19Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 8V6a4 4 0 0 1 8 0v2" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 4h7q2 0 2 2v14q0-2-2-2H3ZM21 4h-7q-2 0-2 2v14q0-2 2-2h7Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 21 5v7q0 7-9 10-9-3-9-10V5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="m8 12 3 3 5-6" stroke="currentColor" stroke-width="2.2" fill="none"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="14" y="3" width="7" height="7" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="3" y="14" width="7" height="7" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="14" y="14" width="7" height="7" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+    <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="12" cy="4.500" r="2.200" fill="currentColor"/><circle cx="12" cy="12" r="2.200" fill="currentColor"/><circle cx="12" cy="19.500" r="2.200" fill="currentColor"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="2.800" stroke-linecap="square"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.500" fill="none" stroke="currentColor" stroke-width="2.200"/><path d="M12 8v5l3 2M9 2h6" stroke="currentColor" stroke-width="2.200" fill="none"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M2 6h7l2 2h11v12H2Z" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.500" fill="none" stroke="currentColor" stroke-width="2.200"/><path d="M9 9.500q0-3 3-3t3 2.500q0 2-3 3v2M12 17v.5" stroke="currentColor" stroke-width="2.200" fill="none"/></symbol>
+    <symbol id="i-day" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.500" fill="none" stroke="currentColor" stroke-width="2.200"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="2.200"/></symbol>
+  </defs>
+</svg>
+
+<div class="app-shell">
+
+  <!-- ======================= SIDEBAR / BOTTOM NAV ======================= -->
   <aside class="p5-sidebar">
     <div class="p5-sidebar-header">
-      <div class="brand-badge" style="gap:12px;">
-        <img src="/assets/change_of_heart_logo.jpg" alt="Change of Heart" style="width:62px; height:62px; border:2px solid var(--p5-crimson); box-shadow:0 0 15px rgba(230,0,18,0.6); transform:rotate(-3deg); object-fit:cover;">
+      <div class="brand-badge">
+        <img class="brand-logo" src="/assets/change_of_heart_logo.jpg" alt="Change of Heart">
         <div class="brand-text">
-          <h1 style="font-size:24px; line-height:1;">CHANGE OF</h1>
-          <h1 style="color:var(--p5-crimson); font-size:30px; line-height:0.9;">HEART</h1>
-          <div style="font-size:9px; font-weight:800; color:#888; letter-spacing:1px; margin-top:4px; font-family:monospace;">
-            BY <span style="color:var(--p5-white);">j0nny DiGITAL</span>
-          </div>
+          <h1 class="b1">CHANGE OF</h1>
+          <h1 class="b2">HEART</h1>
+          <div class="brand-by">BY <b>j0nny DiGITAL</b></div>
         </div>
       </div>
     </div>
 
-    <!-- Slanted Nav Buttons -->
-    <nav class="p5-nav-list">
+    <nav class="p5-nav-list" id="mainNav">
       <button class="p5-nav-item active" onclick="switchStage('daily_life', this)">
-        <span><svg class="nav-ico" viewBox="0 0 16 16" width="15" height="15"><rect x="1" y="2" width="14" height="13" fill="currentColor"/><rect x="1" y="2" width="14" height="4" fill="#000" opacity="0.35"/><rect x="4" y="0" width="2" height="4" fill="currentColor"/><rect x="10" y="0" width="2" height="4" fill="currentColor"/></svg> DAILY LIFE &amp; STATS</span>
+        <svg class="nav-ico"><use href="#i-cal"/></svg>
+        <span class="nav-lbl" data-short="LIFE">DAILY LIFE &amp; STATS</span>
       </button>
       <button class="p5-nav-item" onclick="switchStage('velvet_room', this)">
-        <span><svg class="nav-ico" viewBox="0 0 16 16" width="15" height="15"><path d="M1 2 Q5 1 7 4 L7 13 Q4 10 1 11 Z" fill="currentColor"/><path d="M15 2 Q11 1 9 4 L9 13 Q12 10 15 11 Z" fill="currentColor"/></svg> VELVET ROOM &amp; PARTY</span>
+        <svg class="nav-ico"><use href="#i-mask"/></svg>
+        <span class="nav-lbl" data-short="PARTY">VELVET ROOM &amp; PARTY</span>
       </button>
       <button class="p5-nav-item" onclick="switchStage('confidants', this)">
-        <span><svg class="nav-ico" viewBox="0 0 16 16" width="15" height="15"><path d="M8 14 L2 8 Q0 5 2 3 Q4 1 6.5 3.5 L8 5 L9.5 3.5 Q12 1 14 3 Q16 5 14 8 Z" fill="currentColor"/></svg> CONFIDANTS &amp; ROMANCE</span>
+        <svg class="nav-ico"><use href="#i-heart"/></svg>
+        <span class="nav-lbl" data-short="BONDS">CONFIDANTS &amp; ROMANCE</span>
       </button>
       <button class="p5-nav-item" onclick="switchStage('inventory', this)">
-        <span><svg class="nav-ico" viewBox="0 0 16 16" width="15" height="15"><path d="M3 5 H13 L14 14 H2 Z" fill="currentColor"/><path d="M5 5 V3.5 Q5 1.5 8 1.5 Q11 1.5 11 3.5 V5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg> HIDEOUT &amp; INVENTORY</span>
+        <svg class="nav-ico"><use href="#i-bag"/></svg>
+        <span class="nav-lbl" data-short="BAG">HIDEOUT &amp; INVENTORY</span>
       </button>
-      <button class="p5-nav-item" onclick="switchStage('compendium', this)">
-        <span><svg class="nav-ico" viewBox="0 0 16 16" width="15" height="15"><path d="M2 2 H7 Q8 2 8 3 V14 Q8 13 7 13 H2 Z" fill="currentColor"/><path d="M14 2 H9 Q8 2 8 3 V14 Q8 13 9 13 H14 Z" fill="currentColor"/></svg> COMPENDIUM</span>
+      <button class="p5-nav-item sec" onclick="switchStage('compendium', this)">
+        <svg class="nav-ico"><use href="#i-book"/></svg>
+        <span class="nav-lbl" data-short="DEX">COMPENDIUM</span>
       </button>
-      <button class="p5-nav-item" onclick="switchStage('god_presets', this)">
-        <span><svg class="nav-ico" viewBox="0 0 16 16" width="15" height="15"><path d="M9 1 L3 9 H7 L6 15 L13 6 H9 Z" fill="currentColor"/></svg> GOD-TIER BUILDS</span>
+      <button class="p5-nav-item sec" onclick="switchStage('god_presets', this)">
+        <svg class="nav-ico"><use href="#i-bolt"/></svg>
+        <span class="nav-lbl" data-short="BUILDS">GOD-TIER BUILDS</span>
       </button>
-      <button class="p5-nav-item" onclick="switchStage('rescue_vault', this)">
-        <span><svg class="nav-ico" viewBox="0 0 16 16" width="15" height="15"><path d="M8 1 L14 3.5 V8 Q14 12.5 8 15 Q2 12.5 2 8 V3.5 Z" fill="currentColor"/></svg> BACKUPS &amp; SAFETY</span>
+      <button class="p5-nav-item sec" onclick="switchStage('rescue_vault', this)">
+        <svg class="nav-ico"><use href="#i-shield"/></svg>
+        <span class="nav-lbl" data-short="VAULT">BACKUPS &amp; SAFETY</span>
+      </button>
+      <button class="nav-more-btn" onclick="openMoreSheet()" aria-label="More">
+        <svg><use href="#i-grid"/></svg><span>MORE</span>
       </button>
     </nav>
 
-    <!-- Integrity Health Indicator & Ko-fi Support -->
     <div class="p5-sidebar-footer">
-      <div id="sidebarHealthPill" class="status-pill" style="margin-bottom:8px;">
-        <span>●</span> <span id="sidebarHealthText">SCANNING SAVE...</span>
-      </div>
-      <!-- Persona Full Art Hover Spotlight Modal -->
-      <div id="personaArtSpotlight" style="display:none; position:fixed; pointer-events:none; z-index:99999; background:rgba(10,10,16,0.95); border:2px solid var(--p5-crimson); border-radius:8px; padding:12px; box-shadow:0 10px 30px rgba(0,0,0,0.9); transform:translate(15px, 15px); max-width:280px;">
+      <!-- Persona Full Art Hover Spotlight (desktop) -->
+      <div id="personaArtSpotlight" style="display:none; position:fixed; pointer-events:none; z-index:99999; background:rgba(10,10,16,0.95); border:2px solid var(--p5-crimson); padding:12px; box-shadow:0 10px 30px rgba(0,0,0,0.9); transform:translate(15px, 15px); max-width:280px;">
         <div style="text-align:center;">
-          <img id="personaSpotlightImg" src="" style="width:220px; height:260px; object-fit:contain; filter:drop-shadow(0 4px 10px rgba(0,0,0,0.8));">
+          <img id="personaSpotlightImg" src="" alt="" style="width:220px; height:260px; object-fit:contain; filter:drop-shadow(0 4px 10px rgba(0,0,0,0.8));">
           <div id="personaSpotlightTitle" style="font-family:var(--font-p5); font-size:16px; color:#FFF; margin-top:8px; letter-spacing:0.5px;"></div>
           <div id="personaSpotlightSub" style="font-size:11px; color:var(--p5-white); font-family:monospace; margin-top:2px;"></div>
         </div>
       </div>
-
-      <div id="status-bar">
-        <div class="status-indicator"></div>
-        <span id="status-text">INITIALIZING SYSTEM...</span>
-      </div>
-      <a href="https://ko-fi.com/j0nnydigital" target="_blank" style="display:flex; align-items:center; justify-content:center; gap:6px; background:rgba(255,94,91,0.12); border:1px solid #FF5E5B; color:#FF5E5B; padding:5px 8px; border-radius:4px; font-size:11px; font-weight:800; text-decoration:none; transition:all 0.2s ease;">
-        <span>☕</span> <span>SUPPORT j0nny DiGITAL</span>
-      </a>
-      <button onclick="openFaqModal()" class="p5-btn-action secondary" style="width:100%; margin-top:6px; padding:5px 8px; font-size:11px; font-weight:800; border-color:var(--p5-gold); color:var(--p5-gold); display:flex; align-items:center; justify-content:center; gap:6px;">
-        <span>❓</span> <span>HELP &amp; FAQ</span>
-      </button>
+      <div id="status-bar"><div class="status-indicator"></div><span id="status-text">INITIALIZING SYSTEM...</span></div>
+      <a class="kofi-btn" href="https://ko-fi.com/j0nnydigital" target="_blank" rel="noopener">☕ SUPPORT j0nny DiGITAL</a>
+      <button class="p5-btn-action secondary block sm" onclick="openFaqModal()"><span><svg width="14" height="14"><use href="#i-help"/></svg> HELP &amp; FAQ</span></button>
     </div>
   </aside>
 
-  <!-- MAIN STAGE DISPLAY -->
+  <!-- ======================= MAIN ======================= -->
   <main class="p5-main-stage">
 
-    <!-- Top Save Selector & Quick Stats Strip -->
+    <!-- Top strip: file + quick stats -->
     <header class="p5-top-strip">
       <div class="save-selector-box">
-        <select id="saveFileDropdown" class="p5-select" style="flex:1;">
-          <option value="">-- Scanning Steam Save Directory... --</option>
-        </select>
-        <button class="p5-btn-action" onclick="loadSaveFile()"><span>LOAD SAVE</span></button>
-        <button class="p5-btn-action secondary" onclick="refreshDiscovery()" title="Rescan standard Steam directory"><span>REFRESH</span></button>
-        <button class="p5-btn-action secondary" onclick="document.getElementById('manualFileInput').click()" title="Browse custom or GamePass save file (DATA.DAT / DATA.BIN)"><span> BROWSE...</span></button>
-        <button class="p5-btn-action secondary" onclick="openFaqModal()" title="View Frequently Asked Questions & Save Guide" style="border-color:var(--p5-gold); color:var(--p5-gold);"><span>❓ FAQ</span></button>
+        <select id="saveFileDropdown" class="p5-select"><option value="">-- Scanning Steam Save Directory... --</option></select>
+        <button class="p5-btn-action sm" onclick="loadSaveFile()"><span>LOAD</span></button>
+        <button class="p5-btn-action secondary sm" onclick="refreshDiscovery()" title="Rescan standard Steam directory"><span>REFRESH</span></button>
+        <button class="p5-btn-action secondary sm" onclick="document.getElementById('manualFileInput').click()" title="Browse custom or GamePass save file (DATA.DAT / DATA.BIN)"><span><svg width="14" height="14"><use href="#i-folder"/></svg> OPEN SAVE</span></button>
         <input type="file" id="manualFileInput" style="display:none;" accept=".DAT,.BIN,.dat,.bin" onchange="onManualFileSelected(event)">
       </div>
-
-      <!-- Quick Calendar Info -->
-      <div style="display:flex; gap:20px; font-size:12px; font-weight:700;">
-        <div> <span id="topDayText" style="color:var(--p5-white);">—</span></div>
-        <div><svg class="top-ico" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2"/></svg> <span id="topPlaytimeText" style="color:var(--p5-white);">—</span></div>
-        <div> <span id="topMoneyText" style="color:var(--p5-green);">—</span></div>
+      <div class="top-stats">
+        <button type="button" class="icon-btn" id="qsToggle" onclick="toggleQuickSearch()" aria-label="Search everything" title="Search tabs, confidants, personas, items"><svg><use href="#i-search"/></svg></button>
+        <div id="sidebarHealthPill" class="status-pill"><span>●</span> <span id="sidebarHealthText">NO SAVE</span></div>
+        <div class="chip-stat"><svg><use href="#i-day"/></svg><span id="topDayText">—</span></div>
+        <div class="chip-stat"><svg><use href="#i-clock"/></svg><span id="topPlaytimeText">—</span></div>
+        <div class="chip-stat yen"><span id="topMoneyText">—</span></div>
       </div>
     </header>
 
-    <!-- STAGE 1: Daily Life & Social Stats -->
+    <!-- ===================== STAGE 1 · DAILY LIFE ===================== -->
     <section id="stage-daily_life" class="p5-stage-view active">
       <div class="stage-headline">
-        <h2>★ DAILY LIFE & PHANTOM IDENTITY</h2>
-        <p>Manage Joker's school profile, Phantom Thief calling name, Yen balance, and Social Stats.</p>
+        <h2>★ DAILY LIFE</h2>
+        <p>Joker's profile, Yen, and Social Stats.</p>
+      </div>
+
+      <div class="onboard">
+        <h3>NO SAVE LOADED</h3>
+        <p>Pick your <code>DATA*.DAT</code> file to start editing. Nothing is written until you press SAVE.</p>
+        <button class="p5-btn-action" onclick="document.getElementById('manualFileInput').click()"><span><svg width="16" height="16"><use href="#i-folder"/></svg> OPEN SAVE FILE</span></button>
+      </div>
+
+      <div class="hub-tiles">
+        <button class="hub-tile" style="--tc:#0086E9" onclick="switchStage('velvet_room')"><svg><use href="#i-mask"/></svg><b>PARTY</b><span>Stats, Persona &amp; skills</span></button>
+        <button class="hub-tile" style="--tc:#FED023" onclick="switchStage('confidants')"><svg><use href="#i-heart"/></svg><b>BONDS</b><span>Ranks &amp; romance</span></button>
+        <button class="hub-tile" style="--tc:#CBE337" onclick="switchStage('inventory')"><svg><use href="#i-bag"/></svg><b>BAG</b><span>Items, gear &amp; loot</span></button>
+        <button class="hub-tile" style="--tc:#0086E9" onclick="switchStage('compendium')"><svg><use href="#i-book"/></svg><b>COMPENDIUM</b><span>Register Personas</span></button>
+        <button class="hub-tile" style="--tc:#FED023" onclick="switchStage('god_presets')"><svg><use href="#i-bolt"/></svg><b>BUILDS</b><span>1-click meta Personas</span></button>
+        <button class="hub-tile" style="--tc:#00C4FE" onclick="switchStage('rescue_vault')"><svg><use href="#i-shield"/></svg><b>VAULT</b><span>Backups &amp; rollback</span></button>
       </div>
 
       <div class="grid-2">
-        <!-- Identity & Yen -->
-        <div class="p5-card">
-          <div class="p5-card-header">
-            <span> LEADER PROFILE</span>
-            <span style="font-size:12px; color:var(--p5-muted);">SHUJIN ACADEMY</span>
-          </div>
-
-          <div class="grid-2" style="gap:15px; margin-bottom:15px;">
-            <div>
-              <label style="font-size:11px; font-weight:800; color:var(--p5-muted); text-transform:uppercase;">First Name</label>
-              <input type="text" id="inputFname" class="p5-input" style="width:100%; margin-top:4px;">
+        <div class="p5-card needs-save">
+          <div class="p5-card-header"><span>LEADER PROFILE</span><small>SHUJIN ACADEMY</small></div>
+          <div class="stack" style="--gap:12px">
+            <div class="grid-2" style="--gap:12px">
+              <div class="field"><label class="field-label" for="inputFname">First Name</label><input type="text" id="inputFname" class="p5-input"></div>
+              <div class="field"><label class="field-label" for="inputLname">Last Name</label><input type="text" id="inputLname" class="p5-input"></div>
             </div>
-            <div>
-              <label style="font-size:11px; font-weight:800; color:var(--p5-muted); text-transform:uppercase;">Last Name</label>
-              <input type="text" id="inputLname" class="p5-input" style="width:100%; margin-top:4px;">
-            </div>
-          </div>
-
-          <div style="margin-bottom:15px;">
-            <label style="font-size:11px; font-weight:800; color:var(--p5-muted); text-transform:uppercase;">Phantom Thief Group Name</label>
-            <input type="text" id="inputGroupName" class="p5-input" style="width:100%; margin-top:4px;">
-          </div>
-
-          <div>
-            <label style="font-size:11px; font-weight:800; color:var(--p5-muted); text-transform:uppercase;">Yen / Wallet Balance (¥)</label>
-            <div style="display:flex; gap:10px; margin-top:4px;">
-              <input type="number" id="inputMoney" class="p5-input" style="flex:1;" min="0" max="9999999">
-              <button class="p5-btn-action secondary" onclick="setMaxYen()"><span>MAX (¥9,999,999)</span></button>
+            <div class="field"><label class="field-label" for="inputGroupName">Phantom Thief Group Name</label><input type="text" id="inputGroupName" class="p5-input"></div>
+            <div class="field">
+              <label class="field-label" for="inputMoney">Yen / Wallet (¥)</label>
+              <div class="row" style="flex-wrap:nowrap">
+                <input type="number" id="inputMoney" class="p5-input" min="0" max="9999999" inputmode="numeric">
+                <button class="p5-btn-action secondary" onclick="setMaxYen()"><span>MAX</span></button>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Social Stats -->
-        <div class="p5-card">
-          <div class="p5-card-header">
-            <span> SOCIAL STAT METERS</span>
-            <button class="p5-btn-action" style="padding:6px 14px; font-size:14px;" onclick="maxAllSocialStats()"><span>MAX ALL (RANK 5)</span></button>
-          </div>
-
-          <div id="socialStatsList">
-            <!-- Dynamically populated with interactive 1-5 rank nodes -->
-          </div>
-
-          <p style="font-size:11px; color:var(--p5-muted); margin-top:15px;">
-            <b>INFO:</b> Social stats are written as authentic underlying points @ <code>0x139E0</code>. Unlocks gating confidants immediately!
-          </p>
+        <div class="p5-card needs-save">
+          <div class="p5-card-header"><span>SOCIAL STATS</span><button class="p5-btn-action sm" onclick="maxAllSocialStats()"><span>MAX ALL</span></button></div>
+          <div id="socialStatsList"></div>
+          <p class="hint" style="margin-top:8px">Written as real points @ <code>0x139E0</code>. Unlocks gated confidants right away.</p>
         </div>
       </div>
     </section>
 
-    <!-- STAGE 2: Velvet Room & Party Deck (Authentic Atlus Layout) -->
+    <!-- ===================== STAGE 2 · VELVET ROOM ===================== -->
     <section id="stage-velvet_room" class="p5-stage-view">
       <div class="stage-headline">
-        <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:10px;">
-          <div>
-            <h2>★ VELVET ROOM & PHANTOM THIEVES</h2>
-            <p>Customize party member combat potential, battle stats, and equip custom high-tier Persona skill sets.</p>
-          </div>
-          <div style="display:flex; gap:8px;">
-            <button class="p5-btn-action" style="padding:6px 16px; font-size:14px;" onclick="healActiveMember()"><span>RESTORE HP/SP</span></button>
-            <button class="p5-btn-action secondary" style="padding:6px 16px; font-size:14px;" onclick="maxLevelActiveMember()"><span>MAX LEVEL 99</span></button>
-          </div>
+        <h2>★ VELVET ROOM</h2>
+        <p>Combat stats, Persona and moveset of every Phantom Thief.</p>
+        <div class="stage-actions">
+          <button class="p5-btn-action sm" onclick="healActiveMember()"><span>RESTORE HP/SP</span></button>
+          <button class="p5-btn-action secondary sm" onclick="maxLevelActiveMember()"><span>MAX LEVEL 99</span></button>
         </div>
       </div>
 
-      <!-- Top Phantom Thief Selection Ribbon -->
-      <div id="phantomThiefRibbon" class="thief-ribbon-container">
-        <!-- 10 Thieves dynamically rendered as angled profile placards -->
-      </div>
+      <div id="phantomThiefRibbon" class="thief-ribbon-container"></div>
 
-      <!-- Split Screen: Left Character Dossier Stage | Right Velvet Room Persona Deck -->
       <div class="velvet-stage-grid">
-        
-        <!-- Left: Dedicated Character Dossier & Battle Stats -->
+        <!-- Kiri: standee + level/HP/SP -->
         <div class="p5-card character-stage-card">
-          <div class="character-standee-container">
-            <img id="partyMemberStandeeImg" src="/assets/party/joker.png" class="character-stage-standee" alt="Active Party Member">
-          </div>
-
+          <div class="character-standee-container"><img id="partyMemberStandeeImg" src="/assets/party/joker.png" class="character-stage-standee" alt="Active Party Member"></div>
           <div class="character-stats-overlay">
-            <div class="p5-card-header" style="margin-bottom:12px;">
-              <span id="characterStageName">JOKER</span>
-              <span id="activeMemberBadge" style="font-size:13px; color:var(--p5-white);">SLOT 0</span>
+            <div class="p5-card-header" style="margin-bottom:10px"><span id="characterStageName">JOKER</span><small id="activeMemberBadge">SLOT 0</small></div>
+            <div class="mini-stats">
+              <div class="field"><label class="field-label" for="memberLevel">Level</label><input type="number" id="memberLevel" class="p5-input" min="1" max="99" inputmode="numeric"></div>
+              <div class="field"><label class="field-label" for="memberHP">Max HP</label><input type="number" id="memberHP" class="p5-input" min="1" max="999" inputmode="numeric"></div>
+              <div class="field"><label class="field-label" for="memberSP">Max SP</label><input type="number" id="memberSP" class="p5-input" min="1" max="999" inputmode="numeric"></div>
             </div>
-
-            <div class="grid-3" style="gap:8px; margin-bottom:12px;">
-              <div>
-                <label style="font-size:10px; font-weight:900; color:var(--p5-muted);">LEVEL (1-99)</label>
-                <input type="number" id="memberLevel" class="p5-input" style="width:100%; font-size:15px; font-weight:900;" min="1" max="99">
-              </div>
-              <div>
-                <label style="font-size:10px; font-weight:900; color:var(--p5-muted);">MAX HP</label>
-                <input type="number" id="memberHP" class="p5-input" style="width:100%; font-size:15px; font-weight:900;" min="1" max="999">
-              </div>
-              <div>
-                <label style="font-size:10px; font-weight:900; color:var(--p5-muted);">MAX SP</label>
-                <input type="number" id="memberSP" class="p5-input" style="width:100%; font-size:15px; font-weight:900;" min="1" max="999">
-              </div>
-            </div>
-
-            <!-- Hidden fallback select for logic compatibility -->
             <select id="partyMemberSelect" style="display:none;" onchange="renderActiveMember()"></select>
           </div>
         </div>
 
-        <!-- Right: Velvet Room Persona & Moveset Engine -->
+        <!-- Kanan: Persona deck -->
         <div class="p5-card">
-          <div class="p5-card-header">
-            <span id="personaDeckHeader"> EQUIPPED PERSONA & MOVESET</span>
-            <span id="stockSlotBadge" style="font-size:12px; color:var(--p5-white);">SLOT 0 (EQUIPPED)</span>
-          </div>
+          <div class="p5-card-header"><span id="personaDeckHeader">EQUIPPED PERSONA</span><small id="stockSlotBadge">SLOT 0 (EQUIPPED)</small></div>
 
-          <!-- 12 Persona Stock Selector Chips (Shown for Joker / Slot 0) -->
-          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:15px;" id="stockChipsContainer">
-            <!-- 12 chips rendered dynamically -->
-          </div>
+          <div id="stockChipsContainer" class="stock-chips"></div>
 
-          <!-- Large Persona Hero Showcase Banner (Authentic P5 Velvet Room Style) -->
-          <div style="background:linear-gradient(135deg, #1A0508 0%, #08080C 100%); border:2px solid var(--p5-crimson); padding:15px; margin-bottom:15px; display:flex; gap:20px; align-items:center; position:relative; overflow:hidden; box-shadow:0 8px 30px rgba(230,0,18,0.25);">
-            <div style="position:relative; width:130px; height:130px; flex-shrink:0; display:flex; align-items:center; justify-content:center; background:radial-gradient(circle, rgba(230,0,18,0.2) 0%, rgba(0,0,0,0.8) 70%); border:2px solid #000; box-shadow:4px 4px 0 #000;">
-              <img id="velvetPersonaPortrait" src="/assets/personas/1.png" onerror="this.style.display='none'" style="width:120px; height:120px; object-fit:contain; filter:drop-shadow(0 6px 12px rgba(0,0,0,0.9)); transition:transform 0.3s ease;">
-            </div>
-            <div style="flex:1;">
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <label style="font-size:11px; font-weight:900; color:var(--p5-white); letter-spacing:1.5px; text-transform:uppercase;">★ PERSONA SUMMON & IDENTITY</label>
-                <span id="velvetPersonaIdBadge" style="font-family:monospace; font-size:11px; color:var(--p5-muted);">ID: 0x001 (1)</span>
+          <div class="persona-hero">
+            <div class="persona-hero-art"><img id="velvetPersonaPortrait" src="/assets/personas/1.png" alt="" onerror="this.style.display='none'"></div>
+            <div class="persona-hero-body">
+              <div class="row" style="justify-content:space-between; flex-wrap:nowrap">
+                <span class="field-label" style="color:#fff">★ PERSONA</span>
+                <span id="velvetPersonaIdBadge" class="muted" style="font:11px ui-monospace,monospace">ID: 0x001 (1)</span>
               </div>
-              <select id="personaSelect" class="p5-select" style="width:100%; margin-top:6px; font-size:15px; font-weight:700; background:#0F0F16; border:2px solid var(--p5-crimson); padding:8px 12px;" onchange="onPersonaSelectChange()">
-                <!-- Personas -->
-              </select>
-              
-              <!-- Party Member Evolution Tier Selector -->
-              <div id="partyEvolutionContainer" style="display:none; margin-top:10px; padding:10px; background:rgba(0,229,255,0.08); border:1px solid var(--p5-cyan); border-radius:4px;">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                  <label style="font-size:11px; font-weight:900; color:var(--p5-cyan); letter-spacing:1px;"> AWAKENING EVOLUTION TIER</label>
-                  <span id="partyEvolutionTierBadge" style="font-size:10px; color:#FFF; font-weight:800; background:var(--p5-cyan); color:#000; padding:2px 6px; border-radius:3px;">TIER 1 (BASE)</span>
+              <select id="personaSelect" class="p5-select" onchange="onPersonaSelectChange()"></select>
+
+              <div id="partyEvolutionContainer" class="evo-box" style="display:none;">
+                <div class="row" style="justify-content:space-between; margin-bottom:6px">
+                  <span class="field-label" style="color:var(--p5-cyan)">AWAKENING TIER</span>
+                  <span id="partyEvolutionTierBadge" style="font-size:10px; font-weight:800; background:var(--p5-cyan); color:#000; padding:2px 6px;">TIER 1 (BASE)</span>
                 </div>
-                <select id="partyEvolutionSelect" class="p5-select" style="width:100%; font-size:14px; font-weight:700; background:#0A0A12; border:1px solid var(--p5-cyan);" onchange="onPartyEvolutionChange()">
-                  <option value="1"> Tier 1: Base Persona (Initial Awakening)</option>
-                  <option value="2"> Tier 2: Awakened Persona (Rank 10 Confidant)</option>
-                  <option value="3"> Tier 3: Royal Persona (Third Semester)</option>
+                <select id="partyEvolutionSelect" class="p5-select" onchange="onPartyEvolutionChange()">
+                  <option value="1">Tier 1: Base Persona (Initial Awakening)</option>
+                  <option value="2">Tier 2: Awakened Persona (Rank 10 Confidant)</option>
+                  <option value="3">Tier 3: Royal Persona (Third Semester)</option>
                 </select>
               </div>
+              <div id="personaLockNote" class="hint" style="display:none">Joker picks from 12 stock slots; teammates use Awakening Tiers.</div>
+            </div>
+          </div>
 
-              <div id="personaLockNote" style="display:none; font-size:11px; font-weight:800; color:var(--p5-white); margin-top:6px; letter-spacing:0.5px;">
-                 Joker selects from 12 stock slots; teammates use Awakening Tiers above.
+          <!-- Segmented (mobile) : BUILD / RESIST / SKILLS -->
+          <div class="seg seg-bar" data-seg-group="velvet">
+            <button class="seg-btn active" data-seg="build">BUILD</button>
+            <button class="seg-btn" data-seg="resist">RESIST</button>
+            <button class="seg-btn" data-seg="skills">SKILLS</button>
+          </div>
+
+          <!-- BUILD -->
+          <div class="seg-panel active" data-seg-group="velvet" data-seg-panel="build">
+            <div class="stack">
+              <div class="grid-2" style="--gap:12px; align-items:start">
+                <div class="field">
+                  <label class="field-label" for="personaLevel">Persona Level</label>
+                  <input type="number" id="personaLevel" class="p5-input" min="1" max="99" inputmode="numeric">
+                </div>
+                <!-- Trait: tap judul -> search muncul -->
+                <div class="sx" data-sx>
+                  <button type="button" class="sx-head" data-sx-toggle aria-expanded="false">
+                    <span class="field-label" style="margin:0">Special Trait</span>
+                    <span class="sx-ico"><svg><use href="#i-search"/></svg></span>
+                  </button>
+                  <div class="sx-search"><div class="sx-search-inner">
+                    <input type="search" id="personaTraitSearch" class="p5-input" placeholder="Search trait..." autocomplete="off" oninput="filterTraitDropdown()">
+                    <button type="button" class="icon-btn" data-sx-close aria-label="Close search"><svg><use href="#i-x"/></svg></button>
+                  </div></div>
+                  <select id="personaTraitSelect" class="p5-select"></select>
+                </div>
+              </div>
+
+              <div class="sub-card">
+                <div class="sub-title"><span>5 Core Stats</span><button class="p5-btn-action secondary sm" onclick="maxPersonaStats()"><span>MAX 99</span></button></div>
+                <div class="stat5-grid">
+                  <div class="field"><label class="field-label" for="stat_st">ST 力</label><input type="number" id="stat_st" class="p5-input" min="1" max="99" inputmode="numeric"></div>
+                  <div class="field"><label class="field-label" for="stat_ma">MA 魔</label><input type="number" id="stat_ma" class="p5-input" min="1" max="99" inputmode="numeric"></div>
+                  <div class="field"><label class="field-label" for="stat_en">EN 耐</label><input type="number" id="stat_en" class="p5-input" min="1" max="99" inputmode="numeric"></div>
+                  <div class="field"><label class="field-label" for="stat_ag">AG 速</label><input type="number" id="stat_ag" class="p5-input" min="1" max="99" inputmode="numeric"></div>
+                  <div class="field"><label class="field-label" for="stat_lu">LU 运</label><input type="number" id="stat_lu" class="p5-input" min="1" max="99" inputmode="numeric"></div>
+                </div>
               </div>
             </div>
           </div>
 
-          <div class="grid-2" style="gap:12px; margin-bottom:15px;">
-            <div>
-              <label style="font-size:11px; font-weight:800; color:var(--p5-muted);">PERSONA LEVEL</label>
-              <input type="number" id="personaLevel" class="p5-input" style="width:100%;" min="1" max="99">
-            </div>
-            <div>
-              <label style="font-size:11px; font-weight:800; color:var(--p5-muted);">SPECIAL TRAIT</label>
-              <input type="search" id="personaTraitSearch" class="p5-input" style="width:100%; margin-bottom:6px;" placeholder="Search trait..." autocomplete="off" oninput="filterTraitDropdown()">
-              <select id="personaTraitSelect" class="p5-select" style="width:100%;">
-                <!-- Traits -->
-              </select>
+          <!-- RESIST -->
+          <div class="seg-panel" data-seg-group="velvet" data-seg-panel="resist">
+            <div class="sub-card">
+              <div class="sub-title"><span>Elemental Resistances &amp; Passives</span><span id="affinityPersonaName" style="color:#fff">BASE AFFINITIES</span></div>
+              <div id="elementalAffinitiesGrid"></div>
             </div>
           </div>
 
-          <!-- 5 Core Persona Stats (St, Ma, En, Ag, Lu) Visual Sliders -->
-          <div style="background:rgba(0,0,0,0.4); border:2px solid #000; padding:12px; margin-bottom:15px; box-shadow:3px 3px 0 #000;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-              <span style="font-size:11px; font-weight:800; color:var(--p5-white); text-transform:uppercase;">5 Core Persona Stats</span>
-              <button class="p5-btn-action secondary" style="padding:2px 8px; font-size:11px;" onclick="maxPersonaStats()"><span>MAX STATS (99)</span></button>
-            </div>
-            <div style="display:grid; grid-template-columns:repeat(5, 1fr); gap:6px;">
-              <div>
-                <label style="font-size:10px; font-weight:800; color:var(--p5-muted);">ST (力)</label>
-                <input type="number" id="stat_st" class="p5-input" style="width:100%; padding:6px; font-size:12px;" min="1" max="99">
-              </div>
-              <div>
-                <label style="font-size:10px; font-weight:800; color:var(--p5-muted);">MA (魔)</label>
-                <input type="number" id="stat_ma" class="p5-input" style="width:100%; padding:6px; font-size:12px;" min="1" max="99">
-              </div>
-              <div>
-                <label style="font-size:10px; font-weight:800; color:var(--p5-muted);">EN (耐)</label>
-                <input type="number" id="stat_en" class="p5-input" style="width:100%; padding:6px; font-size:12px;" min="1" max="99">
-              </div>
-              <div>
-                <label style="font-size:10px; font-weight:800; color:var(--p5-muted);">AG (速)</label>
-                <input type="number" id="stat_ag" class="p5-input" style="width:100%; padding:6px; font-size:12px;" min="1" max="99">
-              </div>
-              <div>
-                <label style="font-size:10px; font-weight:800; color:var(--p5-muted);">LU (运)</label>
-                <input type="number" id="stat_lu" class="p5-input" style="width:100%; padding:6px; font-size:12px;" min="1" max="99">
-              </div>
-            </div>
-          </div>
-
-          <!-- Elemental Affinities Strip -->
-          <div style="margin-bottom:15px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <label style="font-size:11px; font-weight:800; color:var(--p5-muted); text-transform:uppercase; margin:0;">Elemental Resistances & Passives</label>
-              <span id="affinityPersonaName" style="font-size:10px; color:var(--p5-white); font-weight:800;">BASE AFFINITIES</span>
-            </div>
-            <div id="elementalAffinitiesGrid" style="display:grid; grid-template-columns:repeat(10, 1fr); gap:4px; text-align:center;">
-              <!-- Dynamically rendered elemental affinity badges with real-time passives calculation -->
-            </div>
-          </div>
-
-          <div>
-            <label style="font-size:11px; font-weight:800; color:var(--p5-muted); text-transform:uppercase; margin-bottom:6px; display:block;">8 Learned Skills</label>
-            <input type="search" id="skillSearch" class="p5-input" style="width:100%; margin-bottom:8px;" placeholder="Search skills (name, element, ID)..." autocomplete="off" oninput="filterSkillDropdowns()">
-            <div class="grid-2" id="skillsGrid" style="gap:8px;">
-              <!-- 8 Skill Dropdowns -->
+          <!-- SKILLS : tap judul -> search muncul -->
+          <div class="seg-panel" data-seg-group="velvet" data-seg-panel="skills">
+            <div class="sx" data-sx>
+              <button type="button" class="sx-head" data-sx-toggle aria-expanded="false">
+                <span class="sx-title">8 LEARNED SKILLS</span>
+                <span class="sx-hint">TAP TO SEARCH</span>
+                <span class="sx-ico"><svg><use href="#i-search"/></svg></span>
+              </button>
+              <div class="sx-search"><div class="sx-search-inner">
+                <div id="skillSearchSlot" class="sx-slot"></div>
+                <button type="button" class="icon-btn" data-sx-close aria-label="Close search"><svg><use href="#i-x"/></svg></button>
+              </div></div>
+              <div id="skillsGrid"></div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- STAGE 3: Confidants & Romance Hub (1:1 Atlus Co-op Tarot Browser) -->
+    <!-- ===================== STAGE 3 · CONFIDANTS ===================== -->
     <section id="stage-confidants" class="p5-stage-view">
       <div class="stage-headline">
-        <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:10px;">
-          <div>
-            <h2>★ CONFIDANTS / CO-OP HUB</h2>
-            <p>Story-aware relationship tracker with official Atlus character portraits, romance paths, and calendar locks.</p>
-          </div>
-          <div style="display:flex; gap:12px; align-items:center;">
-            <label style="display:flex; align-items:center; gap:6px; font-size:11px; font-weight:800; color:var(--p5-white); cursor:pointer; background:#000; padding:6px 12px; border:2px solid #000; box-shadow:3px 3px 0 #000; transform:skew(-8deg);">
-              <input type="checkbox" onchange="toggleUnsafeConfidants(this)" style="cursor:pointer;">
-              <span style="transform:skew(8deg);"> UNLOCK FUTURE / UNMET ALLIES</span>
-            </label>
-            <button class="p5-btn-action" onclick="maxAllConfidants()"><span>MAX ALL (RANK 10)</span></button>
-          </div>
+        <h2>★ CONFIDANTS</h2>
+        <p>Story-aware relationship tracker with ranks, romance paths and calendar locks.</p>
+        <div class="stage-actions">
+          <label class="switch"><input type="checkbox" onchange="toggleUnsafeConfidants(this)"><span>UNLOCK FUTURE / UNMET</span></label>
+          <button class="p5-btn-action sm" onclick="maxAllConfidants()"><span>MAX ALL (RANK 10)</span></button>
         </div>
       </div>
 
-      <!-- General Story & Cutscene Disclaimer Banner -->
-      <div style="background:linear-gradient(90deg, rgba(230,0,18,0.2) 0%, rgba(16,16,24,0.95) 100%); border-left:6px solid var(--p5-crimson); border:2px solid #000; padding:12px 18px; margin-bottom:20px; display:flex; gap:14px; align-items:flex-start; box-shadow:5px 5px 0 #000;">
-        <div style="font-size:26px; line-height:1;"></div>
-        <div style="font-size:12px; line-height:1.5; color:#E0E0EE;">
-          <div style="font-weight:900; font-size:13px; color:var(--p5-white); margin-bottom:3px; text-transform:uppercase; letter-spacing:1px; text-shadow:1px 1px 0 #000;">
-             NARRATIVE NOTICE: CONFIDANT RANK EDITING & CUTSCENE SKIPS
-          </div>
-          <div>
-            In Persona 5 Royal, <strong>every single Confidant Rank (1 through 10) represents a unique, scripted story hangout cutscene</strong> featuring personal character development, dialogue branches, and post-hangout phone calls.
-          </div>
-          <div style="margin-top:4px; color:#A0A0B5; font-size:11px;">
-            • <strong>Editing Ranks:</strong> Instantly unlocks combat traits, abilities, and NG+ items, but <strong>permanently bypasses intermediate daytime hangouts and the Rank 9 confession choice</strong> on your save file.<br>
-            • <strong>First Playthrough Recommendation:</strong> If you are playing for the story, rank up naturally in-game or advance only 1 rank at a time to preserve all cutscenes!
-          </div>
+      <details class="notice">
+        <summary>⚠ Rank editing skips cutscenes — read first</summary>
+        <div class="notice-body">
+          Every Confidant Rank (1–10) is a scripted hangout. <b>Editing ranks</b> unlocks perks and NG+ items instantly but <b>permanently bypasses</b> intermediate hangouts and the Rank 9 confession choice.
+          Playing for the story? Rank up in-game, or advance only 1 rank at a time.
         </div>
+      </details>
+
+      <div class="confidant-filter-bar chip-scroll">
+        <button id="pillAll" class="filter-pill active" onclick="filterConfidants('all', this)"><span>Active Arcana</span></button>
+        <button class="filter-pill" onclick="filterConfidants('romance', this)"><span>Romance</span></button>
+        <button class="filter-pill" onclick="filterConfidants('party', this)"><span>Phantom Thieves</span></button>
+        <button class="filter-pill" onclick="filterConfidants('story_deadline', this)"><span>Deadlines</span></button>
+        <button class="filter-pill" onclick="filterConfidants('social', this)"><span>Tokyo Allies</span></button>
       </div>
 
-      <!-- Filter Bar -->
-      <div class="confidant-filter-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:20px;">
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button id="pillAll" class="filter-pill active" onclick="filterConfidants('all', this)"><span>Active Arcana</span></button>
-          <button class="filter-pill" onclick="filterConfidants('romance', this)"><span> Romance Partners</span></button>
-          <button class="filter-pill" onclick="filterConfidants('party', this)"><span> Phantom Thieves</span></button>
-          <button class="filter-pill" onclick="filterConfidants('story_deadline', this)"><span> Story Deadlines</span></button>
-          <button class="filter-pill" onclick="filterConfidants('social', this)"><span> Tokyo Allies</span></button>
-        </div>
-      </div>
-
-      <!-- In-Game 2-Column Split: Left Tarot Carousel + Right Hero Spotlight -->
       <div class="p5-coop-container">
-        <!-- Left: Slanted Tarot Placard List -->
-        <div class="p5-tarot-rail" id="confidantTarotRail">
-          <!-- Dynamically rendered tarot card list -->
-        </div>
-
-        <!-- Right: Active Character Spotlight Dossier -->
+        <div class="p5-tarot-rail" id="confidantTarotRail"></div>
         <div class="p5-hero-spotlight" id="confidantHeroSpotlight">
-          <!-- Dynamically updated character dossier -->
-          <div style="text-align:center; padding:50px 20px; color:var(--p5-muted);">
-            <div style="font-family:var(--font-p5); font-size:28px; color:var(--p5-white); margin-bottom:8px;">★ SELECT A CONFIDANT ★</div>
-            <p>Click any Tarot Card on the left rail to view their story dossier, perks, and ranking controls.</p>
+          <div style="text-align:center; padding:40px 16px; color:var(--p5-muted);">
+            <div style="font-family:var(--font-p5); font-size:28px; color:#fff; margin-bottom:6px;">★ SELECT A CONFIDANT ★</div>
+            <p>Tap a tarot card to open the dossier, perks and rank controls.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- STAGE 3.5: Persona 5 Royal Unified Item Studio & Dossier -->
+    <!-- ===================== STAGE 4 · INVENTORY ===================== -->
     <section id="stage-inventory" class="p5-stage-view">
       <div class="stage-headline">
-        <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:10px;">
-          <div>
-            <h2> PERSONA 5 ROYAL ITEM STUDIO</h2>
-            <p>Unified In-Game Item Roster with authentic effect sorting, quantity stepper badges, and live item dossier.</p>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <!-- MAX CURRENT TAB bulk action removed — unwired-range corruption risk (see docs/ITEM_STUDIO_REBUILD_PLAN.md §8) -->
-            <button class="p5-btn-action" onclick="stockLeblancKitchen()"><span> 99x CURRY & COFFEE</span></button>
-            <button class="p5-btn-action" onclick="stockClinicMedicine()"><span> CLINIC MEDS (Consumable-only)</span></button>
-            <button class="p5-btn-action" style="background:#330000; border-color:#FF3333; color:#FF8888;" onclick="clearAllPouchItems()"><span> RESET BAG</span></button>
+        <h2>★ ITEM STUDIO</h2>
+        <p>Your bag, gear and loot — with live dossier and quantity steppers.</p>
+      </div>
+
+      <!-- View + quick stock -->
+      <div class="row" style="margin-bottom:10px; flex-wrap:nowrap">
+        <div class="seg" style="flex:1; max-width:360px">
+          <button id="viewPouchBtn" class="seg-btn active" onclick="setInventoryView('pouch')">OWNED POUCH</button>
+          <button id="viewCatalogBtn" class="seg-btn" onclick="setInventoryView('catalog')">FULL CATALOG</button>
+        </div>
+        <div class="pop" data-pop>
+          <button class="icon-btn" data-pop-toggle aria-label="Quick stock"><svg><use href="#i-bolt"/></svg></button>
+          <div class="pop-menu">
+            <button class="pop-item" onclick="stockLeblancKitchen()"><span>99× Curry &amp; Coffee<small>Leblanc kitchen stock</small></span></button>
+            <button class="pop-item" onclick="stockClinicMedicine()"><span>Clinic meds<small>Consumables only</small></span></button>
+            <div class="pop-sep"></div>
+            <button class="pop-item warn" onclick="clearAllPouchItems()"><span>Reset bag<small>Clears every owned item</small></span></button>
           </div>
         </div>
       </div>
-
-      <!-- Dual View Toggle — Owned Pouch vs Full Catalog (S5b) -->
-      <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
-        <div class="filter-pill" style="display:flex; padding:2px; background:#0A0A12; border:2px solid #222; border-radius:8px;">
-          <button id="viewPouchBtn" class="filter-pill active" style="border-radius:6px;" onclick="setInventoryView('pouch')"> Owned Pouch</button>
-          <button id="viewCatalogBtn" class="filter-pill" style="border-radius:6px;" onclick="setInventoryView('catalog')"> Full Catalog</button>
-        </div>
-        <span id="viewScopeHint" style="font-size:11px; color:var(--p5-muted);">Owned items only — fix your bag.</span>
-        <span style="flex:1"></span>
-        <span style="font-size:11px; color:var(--p5-muted);" id="catalogSizeHint"></span>
+      <div class="row" style="margin-bottom:6px">
+        <span id="viewScopeHint" class="hint">Owned items only — fix your bag.</span>
+        <span class="spacer"></span>
+        <span id="catalogSizeHint" class="hint"></span>
       </div>
 
-      <!-- Top Slanted Category Navigation Ribbon (R4: 10 cats in 4 clusters) -->
-      <div class="confidant-filter-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-        <div id="unifiedItemTabs" style="display:flex; gap:10px; flex-wrap:wrap; align-items:flex-start;">
-          <div style="display:flex; flex-direction:column; gap:3px;">
-            <span style="font-size:9px; font-weight:900; letter-spacing:1px; color:var(--p5-cyan);"> CONSUMABLES</span>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button id="tabConsumable" class="filter-pill active" onclick="switchItemCategory('Consumable', this)"><span> Items (<span id="catBadgeConsumable">0</span>)</span></button>
-              <button class="filter-pill" onclick="switchItemCategory('Infiltration', this)" title="Infiltration Tools & Infiltration Crafting Materials (Liquid Mercury, Red Phosphorus, etc.)"><span> Tools & Mats (<span id="catBadgeInfiltration">0</span>)</span></button>
-              <button class="filter-pill" onclick="switchItemCategory('SkillCard', this)"><span> Cards (<span id="catBadgeSkillCard">0</span>)</span></button>
-            </div>
-          </div>
-          <div style="display:flex; flex-direction:column; gap:3px;">
-            <span style="font-size:9px; font-weight:900; letter-spacing:1px; color:#FF3D00;"> EQUIPMENT</span>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button class="filter-pill" onclick="switchItemCategory('Melee', this)"><span> Melee (<span id="catBadgeMelee">0</span>)</span></button>
-              <button class="filter-pill" onclick="switchItemCategory('Ranged', this)"><span> Guns (<span id="catBadgeRanged">0</span>)</span></button>
-              <button class="filter-pill" onclick="switchItemCategory('Protector', this)"><span> Armor (<span id="catBadgeProtector">0</span>)</span></button>
-              <button class="filter-pill" onclick="switchItemCategory('Accessory', this)"><span> Accs (<span id="catBadgeAccessory">0</span>)</span></button>
-            </div>
-          </div>
-          <div style="display:flex; flex-direction:column; gap:3px;">
-            <span style="font-size:9px; font-weight:900; letter-spacing:1px; color:var(--acc-lime);"> VALUABLES</span>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button class="filter-pill" onclick="switchItemCategory('Treasure', this)"><span> Loot (<span id="catBadgeTreasure">0</span>)</span></button>
-              <button class="filter-pill" onclick="switchItemCategory('Outfit', this)"><span> Outfits (<span id="catBadgeOutfit">0</span>)</span></button>
-            </div>
-          </div>
-          <div style="display:flex; flex-direction:column; gap:3px;">
-            <span style="font-size:9px; font-weight:900; letter-spacing:1px; color:#FFAB00;"> KEY</span>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button class="filter-pill" onclick="switchItemCategory('KeyItem', this)"><span> Key (<span id="catBadgeKeyItem">0</span>)</span></button>
-            </div>
-          </div>
-        </div>
-        <div style="font-family:var(--font-p5); font-size:14px; color:var(--p5-white); background:#000; padding:6px 12px; border:2px solid #000; box-shadow:3px 3px 0 #000; transform:skew(-8deg);">
-          <span style="display:inline-block; transform:skew(8deg);" id="globalOwnedCounter">0 ITEMS IN BAG</span>
-        </div>
+      <!-- Kategori: satu baris geser -->
+      <div id="unifiedItemTabs" class="chip-scroll">
+        <span class="chip-group-label" style="--gc:#00C4FE">CONSUMABLES</span>
+        <button id="tabConsumable" class="filter-pill active" onclick="switchItemCategory('Consumable', this)"><span>Items <span id="catBadgeConsumable">0</span></span></button>
+        <button class="filter-pill" onclick="switchItemCategory('Infiltration', this)" title="Infiltration tools &amp; crafting materials"><span>Tools <span id="catBadgeInfiltration">0</span></span></button>
+        <button class="filter-pill" onclick="switchItemCategory('SkillCard', this)"><span>Cards <span id="catBadgeSkillCard">0</span></span></button>
+        <span class="chip-group-label" style="--gc:#FF3D00">EQUIPMENT</span>
+        <button class="filter-pill" onclick="switchItemCategory('Melee', this)"><span>Melee <span id="catBadgeMelee">0</span></span></button>
+        <button class="filter-pill" onclick="switchItemCategory('Ranged', this)"><span>Guns <span id="catBadgeRanged">0</span></span></button>
+        <button class="filter-pill" onclick="switchItemCategory('Protector', this)"><span>Armor <span id="catBadgeProtector">0</span></span></button>
+        <button class="filter-pill" onclick="switchItemCategory('Accessory', this)"><span>Accs <span id="catBadgeAccessory">0</span></span></button>
+        <span class="chip-group-label" style="--gc:#CBE337">VALUABLES</span>
+        <button class="filter-pill" onclick="switchItemCategory('Treasure', this)"><span>Loot <span id="catBadgeTreasure">0</span></span></button>
+        <button class="filter-pill" onclick="switchItemCategory('Outfit', this)"><span>Outfits <span id="catBadgeOutfit">0</span></span></button>
+        <span class="chip-group-label" style="--gc:#FFAB00">KEY</span>
+        <button class="filter-pill" onclick="switchItemCategory('KeyItem', this)"><span>Key <span id="catBadgeKeyItem">0</span></span></button>
       </div>
 
-      <!-- Character Filter Chips — Melee/Ranged/Protector/Outfit only (S5b) -->
-      <div id="inventoryCharaChips" style="display:none; gap:6px; flex-wrap:wrap; margin-bottom:12px;"></div>
+      <div id="inventoryCharaChips" class="chip-scroll" style="display:none;"></div>
 
-      <!-- Main Unified Studio Grid (Left: P5R Item Roster | Right: Item Dossier & Inspector) -->
-      <div style="display:grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: start;">
-        
-        <!-- LEFT: P5R SLANTED ITEM ROSTER -->
-        <div class="p5-card" style="border-left:6px solid var(--p5-crimson); height:640px; display:flex; flex-direction:column; padding:14px;">
-          <!-- Filter / Search & Add Header (R3: global search + R9 import/export) -->
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px; flex-shrink:0;">
-            <input type="text" id="globalItemSearchBox" class="p5-input" placeholder="Search ALL categories..." style="flex:1; font-size:13px; padding:8px 12px;" oninput="onGlobalSearchInput()">
-            <button class="p5-btn-action" style="padding:8px 10px; font-size:11px; background:#222; border-color:#444; display:none;" id="clearGlobalSearchBtn" onclick="clearGlobalSearch()"><span>✕</span></button>
-            <button class="p5-btn-action" title="Export whole bag as a share code" style="background:#222; border-color:#444; color:#BBB; padding:8px 10px; font-size:11px;" onclick="exportBagShareCode()"><span>EXPORT</span></button>
-            <button class="p5-btn-action" title="Import a COH1 share code" style="background:#222; border-color:#444; color:#BBB; padding:8px 10px; font-size:11px;" onclick="importBagShareCode()"><span>IMPORT</span></button>
-            <button class="p5-btn-action" style="background:var(--acc-lime); border-color:var(--acc-lime); color:#000; font-weight:900; padding:8px 14px; font-size:12px;" onclick="openAddItemModal()">
-              <span>+ ADD ITEM</span>
-            </button>
+      <div class="inv-layout">
+        <!-- LIST -->
+        <div class="p5-card inv-list-card">
+          <div class="inv-tools">
+            <!-- tap "ITEMS" -> search muncul -->
+            <div class="sx" data-sx>
+              <button type="button" class="sx-head" data-sx-toggle aria-expanded="false">
+                <span class="sx-title">ITEMS</span>
+                <span class="counter-badge"><span id="globalOwnedCounter">0 ITEMS IN BAG</span></span>
+                <span class="sx-hint">TAP TO SEARCH</span>
+                <span class="sx-ico"><svg><use href="#i-search"/></svg></span>
+              </button>
+              <div class="sx-search"><div class="sx-search-inner">
+                <input type="text" id="globalItemSearchBox" class="p5-input" placeholder="Search ALL categories…" autocomplete="off" oninput="onGlobalSearchInput()">
+                <button id="clearGlobalSearchBtn" type="button" class="icon-btn" style="display:none" data-sx-close onclick="clearGlobalSearch()" aria-label="Clear search"><svg><use href="#i-x"/></svg></button>
+              </div></div>
+            </div>
+            <button class="p5-btn-action lime sm" onclick="openAddItemModal()"><span><svg width="14" height="14"><use href="#i-plus"/></svg> ADD</span></button>
+            <div class="pop" data-pop>
+              <button class="icon-btn" data-pop-toggle aria-label="More"><svg><use href="#i-dots"/></svg></button>
+              <div class="pop-menu">
+                <button class="pop-item" onclick="exportBagShareCode()"><span>Export bag<small>Copy as share code</small></span></button>
+                <button class="pop-item" onclick="importBagShareCode()"><span>Import bag<small>Paste a COH1 share code</small></span></button>
+              </div>
+            </div>
           </div>
 
-          <!-- Dynamic Item List Container (Default: In-Game Owned Items Only) -->
-          <div id="unifiedItemListContainer" style="flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:6px; padding-right:4px;">
-            <!-- Rendered in authentic P5R slanted pill cards -->
-          </div>
+          <div id="unifiedItemListContainer" class="inv-scroll"></div>
 
-          <!-- P5R In-Game Description Footer Bar -->
-          <div id="activeItemDescriptionBar" style="background:#000; border-top:2px solid var(--p5-crimson); padding:10px 14px; margin-top:8px; display:flex; align-items:center; gap:8px; font-family:var(--font-p5); font-size:14px; color:#FFF; flex-shrink:0; transform:skew(-3deg); box-shadow:3px 3px 0 #000;">
-            <span style="color:var(--p5-white); font-size:18px;">ニ</span>
-            <span id="activeItemDescText" style="color:#EEE; font-size:13px;">Select an item above to view in-game description and adjust quantities.</span>
-          </div>
+          <div class="desc-bar"><b>ニ</b><span id="activeItemDescText">Select an item to read its in-game description and adjust quantity.</span></div>
+          <div id="activeItemDescriptionBar" style="display:none"></div>
         </div>
 
-        <!-- RIGHT: ACTIVE ITEM DOSSIER & ACTIONS -->
-        <div class="p5-card" style="border-left:6px solid var(--p5-white); height:640px; display:flex; flex-direction:column; justify-content:space-between; padding:20px;">
+        <!-- DOSSIER -->
+        <div class="p5-card inv-dossier">
+          <button type="button" class="dossier-close" onclick="closeDossierSheet()"><svg width="14" height="14"><use href="#i-x"/></svg> CLOSE</button>
           <div id="itemDossierSpotlight">
-            <!-- Dynamically populated selected item details -->
-            <div style="text-align:center; padding:60px 10px; color:var(--p5-muted);">
-              <div style="font-family:var(--font-p5); font-size:26px; color:var(--p5-white); margin-bottom:8px;">★ SELECT AN ITEM ★</div>
-              <p style="font-size:12px;">Click any item on the left roster to inspect its stats, itemization, and quick adjustments.</p>
+            <div style="text-align:center; padding:40px 10px; color:var(--p5-muted);">
+              <div style="font-family:var(--font-p5); font-size:26px; color:#fff; margin-bottom:6px;">★ SELECT AN ITEM ★</div>
+              <p style="font-size:12px;">Tap any item to inspect it.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CHEAT SHOP MODAL — category-scoped, inherits main-tab category + chara chip. Unwired rows read-only. -->
-    <div id="addItemModal" class="p5-modal-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:99999; justify-content:center; align-items:center;">
-      <div class="p5-card" style="width:700px; max-width:92vw; max-height:85vh; border:3px solid var(--p5-crimson); background:#0E0E14; display:flex; flex-direction:column; padding:20px; box-shadow:0 0 30px rgba(230,0,18,0.5);">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; border-bottom:2px solid var(--p5-crimson); padding-bottom:10px;">
-          <div style="font-family:var(--font-p5); font-size:24px; color:var(--p5-white); text-shadow:2px 2px 0 #000;">
-             ADD TO INVENTORY (<span id="modalCategoryTitle">CONSUMABLE</span>)
-          </div>
-          <button style="background:transparent; border:none; color:#FF3333; font-size:24px; cursor:pointer; font-weight:900;" onclick="closeAddItemModal()">✕</button>
+    <!-- CHEAT SHOP MODAL -->
+    <div id="addItemModal" class="p5-modal-overlay" style="display:none;">
+      <div class="p5-card" style="width:700px; max-width:94vw; max-height:88vh; border:3px solid var(--p5-crimson); background:#0E0E14; display:flex; flex-direction:column;">
+        <div class="modal-head">
+          <h3>ADD TO INVENTORY · <span id="modalCategoryTitle">CONSUMABLE</span></h3>
+          <button class="icon-btn" onclick="closeAddItemModal()" aria-label="Close"><svg><use href="#i-x"/></svg></button>
         </div>
+        <input type="text" id="modalItemSearchBox" class="p5-input" placeholder="Search catalog (Soma, Lockpick, SP Adhesive 3…)" autocomplete="off" style="margin-bottom:10px" oninput="onModalSearchInput()">
+        <div id="modalCatalogList" style="flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:6px; min-height:240px; max-height:48vh; padding-right:4px;"></div>
+        <div class="modal-foot"><button class="p5-btn-action secondary" onclick="closeAddItemModal()"><span>CLOSE</span></button></div>
+      </div>
+    </div>
 
-        <input type="text" id="modalItemSearchBox" class="p5-input" placeholder="Search master catalog (e.g. Soma, Lockpick, SP Adhesive 3, Omnipotent Orb)..." style="font-size:14px; padding:10px 14px; margin-bottom:12px;" oninput="onModalSearchInput()">
-
-        <div id="modalCatalogList" style="flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:6px; min-height:300px; max-height:420px; padding-right:4px;">
-          <!-- Rendered catalog items -->
-        </div>
-
-        <div style="display:flex; justify-content:flex-end; margin-top:15px; padding-top:10px; border-top:1px solid #222;">
-          <button class="p5-btn-action" style="background:#222; border-color:#444;" onclick="closeAddItemModal()"><span>CLOSE</span></button>
+    <!-- PENDING CHANGES -->
+    <div id="pendingChangesModal" class="p5-modal-overlay" style="display:none; z-index:99998;">
+      <div class="p5-card" style="width:620px; max-width:94vw; max-height:88vh; border:3px solid #fff; background:#0E0E14; display:flex; flex-direction:column;">
+        <div class="modal-head" style="border-color:#fff"><h3>PENDING CHANGES (<span id="pendingChangesCount">0</span>)</h3></div>
+        <p class="hint" style="margin-bottom:10px">These exact changes will be written. Anything not listed stays untouched.</p>
+        <div id="pendingChangesList" style="flex:1; overflow-y:auto; max-height:46vh; display:flex; flex-direction:column; gap:4px;"></div>
+        <div class="modal-foot">
+          <button class="p5-btn-action secondary" onclick="document.getElementById('pendingChangesModal').style.display='none'"><span>CANCEL</span></button>
+          <button class="p5-btn-action lime" id="pendingChangesConfirm"><span>✔ CONFIRM &amp; RE-SIGN</span></button>
         </div>
       </div>
     </div>
 
-    <!-- R1: PENDING CHANGES REVIEW — receipt shown before RE-SIGN -->
-    <div id="pendingChangesModal" class="p5-modal-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:99998; justify-content:center; align-items:center;">
-      <div class="p5-card" style="width:620px; max-width:92vw; max-height:85vh; border:3px solid var(--p5-white); background:#0E0E14; display:flex; flex-direction:column; padding:20px; box-shadow:0 0 30px rgba(255,213,79,0.4);">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:2px solid var(--p5-white); padding-bottom:10px;">
-          <div style="font-family:var(--font-p5); font-size:24px; color:var(--p5-white); text-shadow:2px 2px 0 #000;">
-             PENDING CHANGES (<span id="pendingChangesCount">0</span>)
-          </div>
-        </div>
-        <p style="font-size:12px; color:var(--p5-muted); margin-bottom:10px;">These exact changes will be written when you confirm. Anything not listed stays untouched.</p>
-        <div id="pendingChangesList" style="flex:1; overflow-y:auto; max-height:380px; display:flex; flex-direction:column; gap:4px;"></div>
-        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:15px; padding-top:10px; border-top:1px solid #222;">
-          <button class="p5-btn-action" style="background:#222; border-color:#444;" onclick="document.getElementById('pendingChangesModal').style.display='none'"><span>CANCEL</span></button>
-          <button class="p5-btn-action" id="pendingChangesConfirm" style="background:var(--acc-lime); border-color:var(--acc-lime); color:#000; font-weight:900;"><span>✔ CONFIRM & RE-SIGN</span></button>
-        </div>
-      </div>
-    </div>
-
-    <!-- STAGE 3.75: Compendium Registry (Granular & Batch Studio) -->
+    <!-- ===================== STAGE 5 · COMPENDIUM ===================== -->
     <section id="stage-compendium" class="p5-stage-view">
       <div class="stage-headline">
-        <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:10px;">
-          <div>
-            <h2> PERSONA COMPENDIUM REGISTRY</h2>
-            <p>Granular Persona Registration: Search and toggle individual personas or apply quick batch unlocks.</p>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="p5-btn-action" onclick="unlockFullCompendium()"><span> UNLOCK ALL (100%)</span></button>
-            <button class="p5-btn-action secondary" onclick="unlockDlcPersonas()"><span> UNLOCK DLC ONLY</span></button>
-            <button class="p5-btn-action secondary" onclick="unlockTreasureDemons()"><span> TREASURE DEMONS</span></button>
-            <button class="p5-btn-action secondary" style="background:#222;" onclick="resetCompendiumToOriginal()"><span> RESET</span></button>
+        <h2>★ COMPENDIUM</h2>
+        <p>Register Personas one by one, or unlock in batches.</p>
+      </div>
+
+      <div class="p5-card" style="margin-bottom:var(--gap)">
+        <div class="p5-card-header"><span>REGISTRATION</span><small id="compendiumCounter" style="color:var(--p5-cyan)">— / — REGISTERED</small></div>
+        <div class="comp-bar"><div id="compendiumProgressBar"></div><div id="compendiumPercentLabel">0%</div></div>
+        <div class="row" style="margin-top:12px">
+          <button class="p5-btn-action sm" onclick="unlockFullCompendium()"><span>UNLOCK ALL (100%)</span></button>
+          <div class="pop" data-pop>
+            <button class="p5-btn-action secondary sm" data-pop-toggle><span>MORE BATCH ▾</span></button>
+            <div class="pop-menu" style="right:auto; left:0">
+              <button class="pop-item" onclick="unlockDlcPersonas()"><span>Unlock DLC only</span></button>
+              <button class="pop-item" onclick="unlockTreasureDemons()"><span>Treasure Demons</span></button>
+              <div class="pop-sep"></div>
+              <button class="pop-item warn" onclick="resetCompendiumToOriginal()"><span>Reset to original<small>Discard compendium edits</small></span></button>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Compendium Status Bar -->
-      <div class="p5-card" style="border-left:6px solid var(--p5-cyan);">
-        <div class="p5-card-header">
-          <span> COMPENDIUM REGISTRATION STATUS</span>
-          <span id="compendiumCounter" style="font-size:13px; color:var(--p5-cyan); font-family:var(--font-p5);">— / — REGISTERED</span>
+      <div class="p5-card">
+        <!-- tap "PERSONAS" -> search muncul -->
+        <div class="sx" data-sx>
+          <button type="button" class="sx-head" data-sx-toggle aria-expanded="false">
+            <span class="sx-title">PERSONAS</span>
+            <span class="sx-count" id="compendiumFilterCount">Showing 224</span>
+            <span class="sx-hint">TAP TO SEARCH</span>
+            <span class="sx-ico"><svg><use href="#i-search"/></svg></span>
+          </button>
+          <div class="sx-search"><div class="sx-search-inner">
+            <input type="text" id="compendiumSearchInput" class="p5-input" placeholder="Persona name or ID…" autocomplete="off" oninput="filterCompendiumGrid()">
+            <button type="button" class="icon-btn" data-sx-close aria-label="Close search"><svg><use href="#i-x"/></svg></button>
+          </div></div>
         </div>
-        <div style="margin-top:8px;">
-          <div style="background:#111; border:2px solid #222; height:28px; position:relative; overflow:hidden;">
-            <div id="compendiumProgressBar" style="height:100%; background:#FFFFFF; width:0%; transition:width 0.3s ease; clip-path:polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);"></div>
-            <div id="compendiumPercentLabel" style="position:absolute; top:0; left:0; right:0; bottom:0; display:flex; align-items:center; justify-content:center; font-family:var(--font-p5); font-size:14px; color:#FFF; text-shadow:1px 1px 2px #000;">0%</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Search & Filter Controls -->
-      <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap; align-items:center;">
-        <input type="text" id="compendiumSearchInput" class="p5-input" placeholder=" Search by Persona name or ID..." style="flex:1; min-width:240px;" oninput="filterCompendiumGrid()">
-        <div style="display:flex; gap:6px;">
+        <div class="chip-scroll" style="margin-bottom:6px">
           <button class="p5-chip active" id="filterCompAll" onclick="setCompendiumFilter('all', this)">ALL (—)</button>
           <button class="p5-chip" id="filterCompReg" onclick="setCompendiumFilter('registered', this)">REGISTERED</button>
           <button class="p5-chip" id="filterCompUnreg" onclick="setCompendiumFilter('unregistered', this)">UNREGISTERED</button>
         </div>
-      </div>
-
-      <!-- Granular Persona Interactive Grid -->
-      <div class="p5-card" style="border-left:6px solid #E040FB; margin-top:12px;">
-        <div class="p5-card-header">
-          <span> PERSONA REGISTRATION MATRIX (CLICK TO TOGGLE)</span>
-          <span id="compendiumFilterCount" style="font-size:11px; color:var(--p5-muted);">Showing 224 Personas</span>
-        </div>
-        <div id="compendiumGrid" style="max-height:540px; overflow-y:auto; display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:10px; padding:10px 4px;">
-          <!-- Rendered dynamically with toggle buttons -->
-        </div>
+        <div id="compendiumGrid"></div>
       </div>
     </section>
 
-    <!-- STAGE 4: God-Tier Build Injectors -->
+    <!-- ===================== STAGE 6 · GOD-TIER ===================== -->
     <section id="stage-god_presets" class="p5-stage-view">
       <div class="stage-headline">
-        <h2> 1-CLICK GOD-TIER PERSONA BUILDS</h2>
-        <p>Instantly inject competitive, legal meta builds with optimal skills, passives, and traits.</p>
+        <h2>★ GOD-TIER BUILDS</h2>
+        <p>Inject legal, competitive meta builds with optimal skills, passives and traits.</p>
       </div>
-
       <div class="grid-3">
-        <!-- Physical God Yoshitsune -->
         <div class="p5-card">
-          <div class="p5-card-header">
-            <span> YOSHITSUNE (PHYSICAL GOD)</span>
-          </div>
-          <p style="font-size:12px; color:var(--p5-muted); margin-bottom:15px;">
-            The ultimate single-target & multi-target physical shredder. Hassou Tobi deals 8x light physical damage.
-          </p>
-          <div style="font-size:11px; color:#A0A0B0; margin-bottom:15px; line-height:1.6;">
-            • <strong>Moveset:</strong> Hassou Tobi, Apt Pupil, Arms Master, Charge, Insta-Heal, Ali Dance, Drain Fire, Drain Ice<br>
-            • <strong>Trait:</strong> Undying Fury (+30% Phys)
-          </div>
-          <button class="p5-btn-action" style="width:100%;" onclick="injectGodBuild('yoshitsune')"><span>INJECT YOSHITSUNE BUILD</span></button>
+          <div class="p5-card-header"><span>YOSHITSUNE</span><small>PHYSICAL GOD</small></div>
+          <p class="hint" style="margin-bottom:10px">Single &amp; multi-target physical shredder. Hassou Tobi hits 8× light physical.</p>
+          <div class="desc-list" style="margin-bottom:12px"><b>Moveset:</b> Hassou Tobi, Apt Pupil, Arms Master, Charge, Insta-Heal, Ali Dance, Drain Fire, Drain Ice<br><b>Trait:</b> Undying Fury (+30% Phys)</div>
+          <button class="p5-btn-action block" onclick="injectGodBuild('yoshitsune')"><span>INJECT BUILD</span></button>
         </div>
-
-        <!-- Almighty Annihilator Izanagi-no-Okami -->
         <div class="p5-card">
-          <div class="p5-card-header">
-            <span> IZANAGI-NO-OKAMI PICARO</span>
-          </div>
-          <p style="font-size:12px; color:var(--p5-muted); margin-bottom:15px;">
-            The game-breaking Almighty cannon. Myriad Truths hits 3x heavy Almighty damage boosted by Country Maker.
-          </p>
-          <div style="font-size:11px; color:#A0A0B0; margin-bottom:15px; line-height:1.6;">
-            • <strong>Moveset:</strong> Myriad Truths, Almighty Boost, Almighty Amp, Magic Ability, Spell Master, Concentrate, Drain Curse, Victory Cry<br>
-            • <strong>Trait:</strong> Country Maker (+100% DMG/DEF)
-          </div>
-          <button class="p5-btn-action" style="width:100%;" onclick="injectGodBuild('izanagi')"><span>INJECT IZANAGI BUILD</span></button>
+          <div class="p5-card-header"><span>IZANAGI-NO-OKAMI</span><small>ALMIGHTY CANNON</small></div>
+          <p class="hint" style="margin-bottom:10px">Myriad Truths hits 3× heavy Almighty, boosted by Country Maker.</p>
+          <div class="desc-list" style="margin-bottom:12px"><b>Moveset:</b> Myriad Truths, Almighty Boost, Almighty Amp, Magic Ability, Spell Master, Concentrate, Drain Curse, Victory Cry<br><b>Trait:</b> Country Maker (+100% DMG/DEF)</div>
+          <button class="p5-btn-action block" onclick="injectGodBuild('izanagi')"><span>INJECT BUILD</span></button>
         </div>
-
-        <!-- Invincible Starter Buffer Orpheus -->
         <div class="p5-card">
-          <div class="p5-card-header">
-            <span> RAOUL (AUTO-TRI BUFFER)</span>
-          </div>
-          <p style="font-size:12px; color:var(--p5-muted); margin-bottom:15px;">
-            The dream starter Persona. Automatically applies Matarukaja, Marakukaja, and Masukukaja at the start of every battle.
-          </p>
-          <div style="font-size:11px; color:#A0A0B0; margin-bottom:15px; line-height:1.6;">
-            • <strong>Moveset:</strong> Auto-Mataru, Auto-Maraku, Auto-Masuku, Phantom Show, Debilitate, Enduring Soul, Insta-Heal, Spell Master<br>
-            • <strong>Trait:</strong> Wealth of Lotus (+2 Turn Buffs)
-          </div>
-          <button class="p5-btn-action" style="width:100%;" onclick="injectGodBuild('raoul')"><span>INJECT RAOUL BUILD</span></button>
+          <div class="p5-card-header"><span>RAOUL</span><small>AUTO-TRI BUFFER</small></div>
+          <p class="hint" style="margin-bottom:10px">Auto-applies Matarukaja, Marakukaja and Masukukaja at battle start.</p>
+          <div class="desc-list" style="margin-bottom:12px"><b>Moveset:</b> Auto-Mataru, Auto-Maraku, Auto-Masuku, Phantom Show, Debilitate, Enduring Soul, Insta-Heal, Spell Master<br><b>Trait:</b> Wealth of Lotus (+2 Turn Buffs)</div>
+          <button class="p5-btn-action block" onclick="injectGodBuild('raoul')"><span>INJECT BUILD</span></button>
         </div>
       </div>
     </section>
 
-    <!-- STAGE 5: Reversible Backups & Safety Vault -->
+    <!-- ===================== STAGE 7 · VAULT ===================== -->
     <section id="stage-rescue_vault" class="p5-stage-view">
       <div class="stage-headline">
-        <h2> REVERSIBLE BACKUPS & SAFETY VAULT</h2>
-        <p>Automated timestamped ZIP snapshots created before every save write, with 1-click state rollback.</p>
+        <h2>★ BACKUPS &amp; SAFETY</h2>
+        <p>A timestamped ZIP is made before every save write, with 1-tap rollback.</p>
       </div>
-
       <div class="grid-2">
-        <!-- 1-Click Backups & Restore -->
         <div class="p5-card">
-          <div class="p5-card-header">
-            <span> REVERSIBLE RESTORE VAULT</span>
-          </div>
-          <p style="font-size:13px; color:var(--p5-muted); margin-bottom:15px;">
-            Every save write creates a timestamped ZIP backup automatically. Select any backup below to roll back safely.
-          </p>
-
-          <select id="backupSelectDropdown" class="p5-select" style="width:100%; margin-bottom:15px;">
-            <option value="">-- No Backups Found --</option>
-          </select>
-
-          <div style="display:flex; gap:10px;">
-            <button class="p5-btn-action secondary" onclick="refreshBackups()"><span>REFRESH BACKUPS</span></button>
-            <button class="p5-btn-action" onclick="restoreSelectedBackup()"><span>RESTORE SELECTED STATE</span></button>
+          <div class="p5-card-header"><span>RESTORE VAULT</span></div>
+          <p class="hint" style="margin-bottom:12px">Pick any backup below to roll back safely.</p>
+          <select id="backupSelectDropdown" class="p5-select" style="margin-bottom:12px"><option value="">-- No Backups Found --</option></select>
+          <div class="row">
+            <button class="p5-btn-action secondary" onclick="refreshBackups()"><span>REFRESH</span></button>
+            <button class="p5-btn-action" onclick="restoreSelectedBackup()"><span>RESTORE</span></button>
           </div>
         </div>
-
-        <!-- Cryptographic Save Integrity Info -->
         <div class="p5-card">
-          <div class="p5-card-header">
-            <span> AUTOMATIC CRC32 & AES-256 INTEGRITY</span>
-          </div>
-          <p style="font-size:13px; color:var(--p5-muted); margin-bottom:12px;">
-            Change of Heart maintains byte-for-byte save integrity across primary and mirror (+0x18510) offsets.
-          </p>
-          <div style="font-size:12px; color:#A0A0B5; line-height:1.6;">
-            • <strong>Dual CRC32 Calculation:</strong> Header and payload checksums are recalculated automatically on save.<br>
-            • <strong>Mirror Sync:</strong> Stacks and gear flags are mirrored simultaneously to prevent in-game save corruption.<br>
-            • <strong>Calendar Story Safety:</strong> Story flags and calendar progression are preserved intact.
+          <div class="p5-card-header"><span>CRC32 &amp; AES-256 INTEGRITY</span></div>
+          <p class="hint" style="margin-bottom:10px">Byte-for-byte save integrity across primary and mirror (+0x18510) offsets.</p>
+          <div class="desc-list">
+            <b>Dual CRC32:</b> header &amp; payload checksums recalculated on save.<br>
+            <b>Mirror sync:</b> stacks &amp; gear flags mirrored to avoid corruption.<br>
+            <b>Calendar safety:</b> story flags and progression stay intact.
           </div>
         </div>
       </div>
     </section>
 
-    <!-- BOTTOM FLOATING RE-SIGN DECK -->
+    <!-- ===================== SAVE DECK ===================== -->
     <footer class="p5-save-deck">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <div id="bottomStatus" style="font-size:14px; font-weight:700; color:var(--p5-muted);">
-          Ready. Load a save file to begin.
-        </div>
-        <span id="stagedDirtyBadge" style="display:none; font-size:11px; font-weight:900; color:#000; background:var(--p5-gold); padding:3px 8px; border-radius:999px;">● STAGED</span>
+      <div class="deck-left">
+        <div id="bottomStatus">Ready. Load a save file to begin.</div>
+        <span id="stagedDirtyBadge" style="display:none;">● STAGED</span>
       </div>
-
-      <div style="display:flex; gap:8px; align-items:center;">
-        <button id="discardStagedBtn" class="p5-btn-action secondary" style="display:none;" onclick="discardStagedChanges()"><span>DISCARD STAGED</span></button>
-        <button class="save-deck-btn" onclick="saveActiveSaveFile()">
-          <span>SAVE CHANGES & RE-SIGN (CRC + AES) ★</span>
-        </button>
+      <div class="deck-right">
+        <button id="discardStagedBtn" class="p5-btn-action secondary sm" style="display:none;" onclick="discardStagedChanges()"><span>DISCARD</span></button>
+        <button class="save-deck-btn" onclick="saveActiveSaveFile()" title="Recalculates CRC + AES and writes your save"><span><span class="long">SAVE CHANGES &amp; RE-SIGN</span><span class="short-t">SAVE</span> ★</span></button>
       </div>
     </footer>
-
   </main>
+</div>
 
-  <!-- Full-Res Character Portrait Lightbox Modal -->
-  <div id="portraitLightboxModal" class="p5-modal-backdrop" onclick="closePortraitModal(event)">
-    <div class="p5-modal-content" onclick="event.stopPropagation()">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3 id="lightboxCharName" style="font-family:var(--font-p5); font-size:24px; color:var(--p5-crimson); margin:0;">CHARACTER</h3>
-        <button class="p5-btn-action secondary" style="padding:4px 10px; font-size:12px;" onclick="closePortraitModal()"><span>✕ CLOSE</span></button>
-      </div>
-      <div style="text-align:center; padding:10px; background:radial-gradient(circle, #252535 0%, #101018 100%); border-radius:6px; border:2px solid var(--p5-border);">
-        <img id="lightboxImg" src="" alt="Full Character Portrait" style="max-height:480px; max-width:100%; border-radius:4px; box-shadow:0 0 25px rgba(230,0,18,0.3);">
-      </div>
-      <div id="lightboxRole" style="margin-top:10px; font-size:13px; font-weight:700; color:var(--p5-white); text-align:center;">ROLE</div>
+<!-- ======================= MORE SHEET (mobile) ======================= -->
+<div class="sheet-backdrop" onclick="closeMoreSheet()"></div>
+<div class="dossier-backdrop" onclick="closeDossierSheet()"></div>
+<div class="sheet" id="moreSheet" role="dialog" aria-label="More">
+  <div class="sheet-grid">
+    <button class="sheet-item" style="--tc:#0086E9" onclick="switchStage('compendium'); closeMoreSheet()"><svg><use href="#i-book"/></svg><span>COMPENDIUM<small>Register Personas</small></span></button>
+    <button class="sheet-item" style="--tc:#FED023" onclick="switchStage('god_presets'); closeMoreSheet()"><svg><use href="#i-bolt"/></svg><span>BUILDS<small>1-click meta</small></span></button>
+    <button class="sheet-item" style="--tc:#00C4FE" onclick="switchStage('rescue_vault'); closeMoreSheet()"><svg><use href="#i-shield"/></svg><span>VAULT<small>Backups &amp; rollback</small></span></button>
+    <button class="sheet-item" style="--tc:#FFB300" onclick="closeMoreSheet(); openFaqModal()"><svg><use href="#i-help"/></svg><span>HELP &amp; FAQ<small>Save guide</small></span></button>
+    <a class="sheet-item wide" style="--tc:#FF5E5B; text-decoration:none" href="https://ko-fi.com/j0nnydigital" target="_blank" rel="noopener"><span style="font-size:20px">☕</span><span>SUPPORT j0nny DiGITAL<small>Ko-fi</small></span></a>
+  </div>
+</div>
+
+<div class="toast-host" id="toastHost" aria-live="polite"></div>
+
+<!-- ======================= MODALS ======================= -->
+<div id="portraitLightboxModal" class="p5-modal-backdrop" onclick="closePortraitModal(event)">
+  <div class="p5-modal-content" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      <h3 id="lightboxCharName" style="color:var(--p5-crimson)">CHARACTER</h3>
+      <button class="icon-btn" onclick="closePortraitModal()" aria-label="Close"><svg><use href="#i-x"/></svg></button>
+    </div>
+    <div style="text-align:center; padding:10px; background:radial-gradient(circle, #252535, #101018); border:2px solid #000;">
+      <img id="lightboxImg" src="" alt="Full Character Portrait" style="max-height:60vh; max-width:100%;">
+    </div>
+    <div id="lightboxRole" style="margin-top:10px; font-size:13px; font-weight:700; text-align:center;">ROLE</div>
+  </div>
+</div>
+
+<div id="sequenceBreakSafetyModal" class="p5-modal-backdrop" onclick="closeSafetyModal(event)">
+  <div class="p5-modal-content" style="max-width:580px;" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      <h3>STORY PACING CHECK</h3>
+      <button class="icon-btn" onclick="closeSafetyModal()" aria-label="Close"><svg><use href="#i-x"/></svg></button>
+    </div>
+    <p class="hint" style="margin-bottom:12px; font-size:12px">Some Confidants are past their natural story threshold on your current date. Review the warnings:</p>
+    <div id="safetyWarningList" style="max-height:34vh; overflow-y:auto; display:flex; flex-direction:column; gap:8px;"></div>
+    <div class="modal-foot">
+      <button class="p5-btn-action secondary" onclick="closeSafetyModal()"><span>ADJUST RANKS</span></button>
+      <button class="p5-btn-action gold" onclick="executeSaveAfterSafetyCheck()"><span>RE-SIGN ANYWAY ★</span></button>
     </div>
   </div>
+</div>
 
-  <!-- Narrative Sequence Break Safety Confirmation Modal -->
-  <div id="sequenceBreakSafetyModal" class="p5-modal-backdrop" onclick="closeSafetyModal(event)">
-    <div class="p5-modal-content" style="max-width:580px;" onclick="event.stopPropagation()">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3 style="font-family:var(--font-p5); font-size:22px; color:var(--p5-white); margin:0;"> STORY PACING & SAFETY CHECK</h3>
-        <button class="p5-btn-action secondary" style="padding:4px 10px; font-size:12px;" onclick="closeSafetyModal()"><span>✕ CANCEL</span></button>
-      </div>
-      
-      <p style="font-size:12px; color:#C0C0D0; margin-bottom:14px; line-height:1.5;">
-        You have modified Confidants beyond their natural story progression thresholds on your current date. Review the sequence-break warnings below:
-      </p>
-
-      <div id="safetyWarningList" style="max-height:220px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; margin-bottom:18px; padding-right:4px;">
-        <!-- Dynamically generated warning list items -->
-      </div>
-
-      <div style="display:flex; justify-content:flex-end; gap:10px;">
-        <button class="p5-btn-action secondary" onclick="closeSafetyModal()"><span>ADJUST RANKS</span></button>
-        <button class="p5-btn-action" style="background:#FF9F1C; border-color:#FF9F1C; color:#000;" onclick="executeSaveAfterSafetyCheck()">
-          <span style="font-weight:900;">RE-SIGN ANYWAY ★</span>
-        </button>
-      </div>
+<div id="faqHelpModal" class="p5-modal-backdrop" onclick="closeFaqModal(event)">
+  <div class="p5-modal-content" style="max-width:720px; max-height:88vh; display:flex; flex-direction:column;" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      <h3 style="color:var(--p5-crimson)">PHANTOM THIEVES FAQ</h3>
+      <button class="icon-btn" onclick="closeFaqModal()" aria-label="Close"><svg><use href="#i-x"/></svg></button>
     </div>
-  </div>
-
-  <!-- FAQ & Knowledge Base Modal -->
-  <div id="faqHelpModal" class="p5-modal-backdrop" onclick="closeFaqModal(event)">
-    <div class="p5-modal-content" style="max-width:720px; max-height:85vh; display:flex; flex-direction:column; overflow:hidden;" onclick="event.stopPropagation()">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:2px solid var(--p5-crimson); padding-bottom:8px;">
-        <h3 style="font-family:var(--font-p5); font-size:22px; color:var(--p5-crimson); margin:0; display:flex; align-items:center; gap:8px;">
-          <span>❓</span> <span>PHANTOM THIEVES FAQ &amp; HELP</span>
-        </h3>
-        <button class="p5-btn-action secondary" style="padding:4px 10px; font-size:12px;" onclick="closeFaqModal()"><span>✕ CLOSE</span></button>
-      </div>
-
-      <div style="overflow-y:auto; padding-right:8px; display:flex; flex-direction:column; gap:16px; font-size:13px; line-height:1.5; color:#DDD;">
-        
-        <div class="faq-item" style="background:rgba(255,255,255,0.03); border-left:3px solid var(--p5-crimson); padding:10px 14px;">
-          <div style="font-weight:900; color:var(--p5-gold); margin-bottom:4px; font-size:14px;">
-            💾 Where is the "Save Changes" button?
-          </div>
-          <div>
-            The save button is permanently anchored at the <strong>bottom floating deck</strong> of your screen: 
-            <span style="color:var(--p5-crimson); font-weight:800;">[SAVE CHANGES &amp; RE-SIGN (CRC + AES) ★]</span>.
-            Whenever you stage changes, an amber <strong>● STAGED</strong> badge will light up next to it. Clicking save recalculates the dual CRC32 checksums, creates an automated ZIP backup, and writes your save to disk.
-          </div>
-        </div>
-
-        <div class="faq-item" style="background:rgba(255,255,255,0.03); border-left:3px solid var(--p5-crimson); padding:10px 14px;">
-          <div style="font-weight:900; color:var(--p5-gold); margin-bottom:4px; font-size:14px;">
-            🧪 Why did adding an item swap it (e.g. Homunculus giving Takemedic)?
-          </div>
-          <div>
-            <strong>Fixed in v1.1.2!</strong> Atlus memory tables contain non-contiguous gaps (such as Vanish Ball missing at row 23). Older linear math caused 309 consumables and +1 BLANK-row categories (Skill Cards, Armor, Treasure, Outfits) to shift. We discovered the <strong>Universal Engine Offset Formula</strong> (<code style="color:var(--p5-white); background:#000; padding:1px 4px;">save_offset = memory_address - 0x0226F024</code>), locking every item category to its exact engine byte.
-          </div>
-        </div>
-
-        <div class="faq-item" style="background:rgba(255,255,255,0.03); border-left:3px solid var(--p5-crimson); padding:10px 14px;">
-          <div style="font-weight:900; color:var(--p5-gold); margin-bottom:4px; font-size:14px;">
-            🃏 Why did earlier builds give me a Lv 93 "Curse Build Arsene" in the Compendium?
-          </div>
-          <div>
-            <strong>Fixed in v1.1.2!</strong> Previously, saving ran a Compendium sync that overwrote existing Velvet Room records with an NG+ template (which had a Lv 93 Curse Build Arsene). The editor now <strong>strictly preserves all player-registered Velvet Room builds</strong>, only updates Compendium IDs you explicitly toggle, and uses a clean Lv 1 starter Arsene template.
-          </div>
-        </div>
-
-        <div class="faq-item" style="background:rgba(255,255,255,0.03); border-left:3px solid var(--p5-crimson); padding:10px 14px;">
-          <div style="font-weight:900; color:var(--p5-gold); margin-bottom:4px; font-size:14px;">
-            🔑 Where are crafting materials like Liquid Mercury and Red Phosphorus?
-          </div>
-          <div>
-            Crafting materials are located under the <strong>🔑 Tools &amp; Mats</strong> tab. In Persona 5 Royal, Atlus stores infiltration crafting ingredients in the exact same table partition (<code style="color:var(--p5-white); background:#000; padding:1px 4px;">0x6000</code>) as infiltration tools. You can also search for them anytime using the <strong>+ ADD ITEM</strong> catalog modal.
-          </div>
-        </div>
-
-        <div class="faq-item" style="background:rgba(255,255,255,0.03); border-left:3px solid var(--p5-crimson); padding:10px 14px;">
-          <div style="font-weight:900; color:var(--p5-gold); margin-bottom:4px; font-size:14px;">
-            🎭 Why do confidants I haven't met yet show 0 stars instead of "???"?
-          </div>
-          <div>
-            In vanilla P5R, un-met confidants have unallocated save slots and render with "???". When an editor assigns a rank or initializes the slot at Rank 0, the game allocates the 16-byte arcana slot (<code style="color:var(--p5-white); background:#000; padding:1px 4px;">0x136A0</code>) and shows 0 stars. If you want a confidant to stay hidden until you meet them in the story, leave them unedited.
-          </div>
-        </div>
-
-        <div class="faq-item" style="background:rgba(255,255,255,0.03); border-left:3px solid var(--p5-crimson); padding:10px 14px;">
-          <div style="font-weight:900; color:var(--p5-gold); margin-bottom:4px; font-size:14px;">
-            💖 Can I skip straight to Rank 10? What happens to romance cutscenes?
-          </div>
-          <div>
-            Setting Rank 10 instantly gives combat perks, but dialogue cutscenes are governed by a permanent calendar event matrix. Skipping directly to Rank 10 will not play the Rank 9 romance hangout. To enable romance without the cutscene, use the dedicated <strong>Romance Route Toggle</strong> (<code style="color:var(--p5-white); background:#000; padding:1px 4px;">0x02</code> bit) on Rank 9+ confidants.
-          </div>
-        </div>
-
-        <div class="faq-item" style="background:rgba(255,255,255,0.03); border-left:3px solid var(--p5-crimson); padding:10px 14px;">
-          <div style="font-weight:900; color:var(--p5-gold); margin-bottom:4px; font-size:14px;">
-            💰 Does editing Yen (Money) mess up Joker's EXP or Level?
-          </div>
-          <div>
-            <strong>No!</strong> Yen is stored at offset <code style="color:var(--p5-white); background:#000; padding:1px 4px;">0x35C0</code>, completely isolated from Joker's EXP (<code style="color:var(--p5-white); background:#000; padding:1px 4px;">0x3C</code>). Furthermore, Change of Heart includes an authentic Atlus cubic curve Level ↔ EXP auto-sync engine to prevent post-battle EXP stalls.
-          </div>
-        </div>
-
-        <div class="faq-item" style="background:rgba(255,255,255,0.03); border-left:3px solid var(--p5-crimson); padding:10px 14px;">
-          <div style="font-weight:900; color:var(--p5-gold); margin-bottom:4px; font-size:14px;">
-            🛡️ How do backups work, and how do I roll back?
-          </div>
-          <div>
-            Every save write automatically creates a timestamped ZIP snapshot in <code style="color:var(--p5-white); background:#000; padding:1px 4px;">savedata/backups/</code>. To roll back, simply click the <strong>BACKUPS &amp; SAFETY</strong> stage in the sidebar, select any timestamped state, and click <strong>RESTORE SELECTED STATE</strong>.
-          </div>
-        </div>
-
-      </div>
-
-      <div style="margin-top:14px; border-top:1px solid #333; padding-top:10px; display:flex; justify-content:space-between; align-items:center;">
-        <span style="font-size:11px; color:#888;">For the complete technical guide, see <code style="color:var(--p5-white);">docs/FAQ.md</code></span>
-        <button class="p5-btn-action" onclick="closeFaqModal()"><span>GOT IT!</span></button>
-      </div>
+    <div style="overflow-y:auto; display:flex; flex-direction:column; gap:12px; font-size:13px; line-height:1.55; color:#DDD; padding-right:4px;">
+      <div class="faq-item"><b>💾 Where is “Save Changes”?</b>The save button lives in the bottom deck. When you stage a change an amber <strong>● STAGED</strong> badge lights up. Saving recalculates dual CRC32, makes an automatic ZIP backup, then writes the save.</div>
+      <div class="faq-item"><b>🧪 Why did adding an item swap it (e.g. Homunculus → Takemedic)?</b><strong>Fixed in v1.1.2.</strong> Atlus tables have non-contiguous gaps. The editor now uses <code>save_offset = memory_address - 0x0226F024</code> for every category.</div>
+      <div class="faq-item"><b>🃏 Why a Lv 93 “Curse Build Arsene” in the Compendium?</b><strong>Fixed in v1.1.2.</strong> Saving no longer overwrites Velvet Room records; only IDs you toggle change, and new entries use a clean Lv 1 Arsene.</div>
+      <div class="faq-item"><b>🔑 Where are Liquid Mercury / Red Phosphorus?</b>Under <strong>Bag → Tools</strong>. Atlus stores crafting mats in the same partition (<code>0x6000</code>) as infiltration tools. You can also find them via <strong>ADD</strong>.</div>
+      <div class="faq-item"><b>🎭 Why do unmet confidants show 0 stars, not “???”?</b>Un-met slots are unallocated. Setting a rank allocates the 16-byte arcana slot (<code>0x136A0</code>). Leave a confidant unedited to keep it hidden.</div>
+      <div class="faq-item"><b>💖 Skip to Rank 10 — what about romance?</b>Rank 10 gives perks instantly, but the Rank 9 hangout will not play. Use the <strong>Romance Route</strong> toggle (<code>0x02</code> bit) on Rank 9+ confidants.</div>
+      <div class="faq-item"><b>💰 Does Yen editing affect EXP / Level?</b>No. Yen is at <code>0x35C0</code>, isolated from Joker's EXP (<code>0x3C</code>). A Level ↔ EXP auto-sync prevents post-battle EXP stalls.</div>
+      <div class="faq-item"><b>🛡️ How do backups work?</b>Every save write makes a timestamped ZIP in <code>savedata/backups/</code>. Go to <strong>Vault</strong>, pick one, tap <strong>RESTORE</strong>.</div>
     </div>
+    <div class="modal-foot"><span class="hint" style="margin-right:auto">Full guide: <code>docs/FAQ.md</code></span><button class="p5-btn-action" onclick="closeFaqModal()"><span>GOT IT</span></button></div>
   </div>
+</div>
 
-  <script src="/android.js?v=1"></script>
-  <script src="/app.js?v=20260819_compfix"></script>
+<script src="/android.js?v=1"></script>
+<script src="/app.js?v=20260819_compfix"></script>
+<script src="/ui-redesign.js?v=2"></script>
 </body>
 </html>
