@@ -1,0 +1,53 @@
+/* coh-extras.css — tema, efek latar, kartu confidant, menu LOOK.
+   Disuntik oleh android_entry.py (hanya app Android). Tidak mengubah p5r-ui.css:
+   tema hanya menimpa --p5-crimson / --p5-cyan dan menambah lapisan tipis di atas. */
+
+html { --cx-tint: none; --cx-pattern: none; }
+
+html[data-cx-theme="velvet"]   { --p5-crimson:#2f7dff; --p5-cyan:#8fd0ff; --cx-tint:rgba(10,40,120,.16);
+  --cx-pattern: repeating-linear-gradient(90deg,rgba(74,163,255,.07) 0 2px,transparent 2px 38px),
+                repeating-linear-gradient(0deg,rgba(74,163,255,.05) 0 2px,transparent 2px 38px); }
+html[data-cx-theme="leblanc"]  { --p5-crimson:#d98f4e; --p5-cyan:#f0c89a; --cx-tint:rgba(90,50,20,.18);
+  --cx-pattern: repeating-linear-gradient(45deg,rgba(217,143,78,.06) 0 6px,transparent 6px 24px); }
+html[data-cx-theme="mementos"] { --p5-crimson:#ff2a2a; --p5-cyan:#ff8a8a; --cx-tint:rgba(80,0,10,.22);
+  --cx-pattern: repeating-linear-gradient(100deg,rgba(255,30,50,.07) 0 3px,transparent 3px 46px); }
+html[data-cx-theme="palace"]   { --p5-crimson:#e6b422; --p5-cyan:#ffe08a; --cx-tint:rgba(80,60,0,.18);
+  --cx-pattern: linear-gradient(115deg,transparent 48%,rgba(255,207,58,.10) 49% 50%,transparent 51%),
+                linear-gradient(65deg,transparent 60%,rgba(255,207,58,.07) 61% 62%,transparent 63%); }
+html[data-cx-theme="rain"]     { --p5-crimson:#4a9fc4; --p5-cyan:#9ad0e8; --cx-tint:rgba(10,30,50,.20); }
+html[data-cx-theme="snow"]     { --p5-crimson:#8fbfe8; --p5-cyan:#d8ecff; --cx-tint:rgba(20,40,70,.20); }
+
+/* Lapisan pola + tint. Tidak menangkap sentuhan. Mati di level Ringan. */
+html[data-cx-theme] body::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: var(--cx-pattern), linear-gradient(var(--cx-tint), var(--cx-tint));
+}
+html[data-cx-fx="lite"] body::before { display: none; }
+
+/* Kanvas partikel */
+.cx-fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+html[data-cx-fx="lite"] .cx-fx { display: none; }
+@media (prefers-reduced-motion: reduce) { .cx-fx { display: none; } .cx-star { display: none; } }
+
+/* Kartu confidant: miring saat ditekan */
+#confidantTarotRail > .cx-tilting { transition: none !important; }
+
+/* Bintang pecah saat rank berubah */
+.cx-star { position: fixed; z-index: 9999; width: 12px; height: 12px; margin: -6px 0 0 -6px; pointer-events: none;
+  background: var(--p5-yellow, #FFE600);
+  clip-path: polygon(50% 0,62% 38%,100% 38%,69% 60%,80% 100%,50% 75%,20% 100%,31% 60%,0 38%,38% 38%);
+  animation: cx-star 650ms cubic-bezier(.2,.8,.2,1) forwards; }
+@keyframes cx-star { to { transform: translate(var(--dx), var(--dy)) scale(.2) rotate(180deg); opacity: 0; } }
+
+/* Menu LOOK */
+.cx-ov { position: fixed; inset: 0; z-index: 960; background: rgba(0,0,0,.75); display: flex; align-items: center; justify-content: center; padding: 10px; }
+.cx-panel { width: 100%; max-width: 420px; max-height: 88vh; overflow-y: auto; background: #0E0E14; border: 2px solid var(--p5-crimson, #E31500); box-shadow: 4px 4px 0 #000; color: #fff; }
+.cx-head { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 2px solid #1c1c28; }
+.cx-head b { flex: 1; font-size: 14px; letter-spacing: 1px; }
+.cx-body { padding: 10px; display: grid; gap: 12px; font-size: 12px; line-height: 1.45; }
+.cx-field { display: grid; gap: 6px; color: var(--p5-muted, #8E8E9F); font-size: 11px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; }
+.cx-field select { min-height: 44px; padding: 0 10px; color: #fff; background: #12121a; border: 2px solid #333; border-radius: 0; font-size: 14px; }
+.cx-seg { display: flex; }
+.cx-seg button { flex: 1; min-height: 44px; margin-left: -2px; color: #b9b9c9; background: #12121a; border: 2px solid #333; font-size: 13px; font-weight: 700; }
+.cx-seg button[aria-pressed="true"] { color: #fff; background: var(--p5-crimson, #E31500); border-color: var(--p5-crimson, #E31500); }
+.cx-note { color: var(--p5-muted, #8E8E9F); font-size: 11px; text-transform: none; letter-spacing: 0; font-weight: 400; }
