@@ -2,9 +2,10 @@
    ui-tidy.js — rapikan UI (Android). Muat SETELAH ui-redesign.js.
    Satu file, CSS ikut di dalam. Tidak mengubah logika editor.
    1) Bar atas: cuma [📁 slot] + [☰ MENU]. Enam tombol lama masuk ke MENU.
-   2) Search global dihapus. Search sekarang ada DI DALAM bagiannya:
-      Persona, Skill, Trait, Item, Compendium, Confidant.
+   2) Search global dihapus. Search sekarang ada DI DALAMNYA bagiannya:
+      Persona, Skill, Trait (lewat ui-picker.js), Item, Compendium, Confidant.
    3) Rapikan jarak, ukuran input, kartu, header (mobile dulu).
+   4) Memuat ui-picker.js: sheet pilih skill/persona/trait dengan search di dalam.
    Kalau ada yang rusak: hapus <script src="/ui-tidy.js"> dan semua kembali seperti semula.
    ========================================================================= */
 (function () {
@@ -218,8 +219,18 @@
   }
 
   /* ----------------------------------------------------------------- BOOT */
+  function loadPicker() {
+    if (window.TzPicker || $("#tzPickerScript")) return;
+    const s = document.createElement("script");
+    s.id = "tzPickerScript";
+    s.src = "/ui-picker.js?v=1";
+    s.onerror = () => console.warn("[ui-tidy] ui-picker.js failed to load; native dropdowns stay");
+    document.body.appendChild(s);
+  }
+
   function boot() {
     injectCss();
+    safe(loadPicker);
     // Script lain (android.js, features*.js, coh-extras.js) membuat elemen belakangan -> coba ulang.
     let tries = 0;
     const iv = setInterval(() => {
