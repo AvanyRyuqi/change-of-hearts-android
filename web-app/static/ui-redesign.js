@@ -278,7 +278,18 @@
   // chip elemen dibuat belakangan oleh android.js -> cek ulang beberapa kali
   [400, 900, 1800, 3500].forEach((ms) => setTimeout(adoptAll, ms));
 
-  /* ---------- 11. BOOT ---------- */
+  /* ---------- 11. MODUL TAMBAHAN (dimuat setelah app.js siap) ---------- */
+  // gear-armory.js: tab GEAR per anggota party. Dimuat dinamis supaya
+  // index.html tidak perlu diubah tiap ada modul baru.
+  safe(() => {
+    const s = document.createElement('script');
+    s.src = '/gear-armory.js?v=1';
+    s.defer = true;
+    s.onerror = () => console.warn('[ui-redesign] gear-armory.js not found — GEAR tab disabled');
+    document.body.appendChild(s);
+  });
+
+  /* ---------- 12. BOOT ---------- */
   safe(() => {
     // pastikan nav aktif cocok dengan stage awal
     const stage = document.body.dataset.stage || 'daily_life';
