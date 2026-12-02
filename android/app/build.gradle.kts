@@ -107,4 +107,6 @@ androidComponents {
 dependencies {
     implementation("androidx.core:core-ktx:1.15.0")
     implementation("androidx.activity:activity-ktx:1.10.1")
+    // Pemindai QR bawaan Google (layar scan dari Play services, tanpa izin kamera) — dipakai QrBridge.
+    implementation("com.google.android.gms:play-services-code-scanner:16.1.0")
 }

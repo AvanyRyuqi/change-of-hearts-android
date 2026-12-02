@@ -286,7 +286,7 @@
   });
 })();
 
-/* ---------- 12. VELVET ROOM LAYER + ASISTEN (velvet.css, velvet.js, assistant.js) ----------
+/* ---------- 12. VELVET ROOM LAYER + ASISTEN + QR (velvet.css, velvet.js, assistant.js, qr-share.js) ----------
    Dimuat dinamis supaya index.html tidak perlu diubah. Kalau file gagal dimuat,
    UI lama tetap jalan seperti biasa. */
 (function () {
@@ -295,7 +295,7 @@
     l.rel = 'stylesheet';
     l.href = '/velvet.css?v=1';
     document.head.appendChild(l);
-    ['/velvet.js?v=1', '/assistant.js?v=1'].forEach(function (src) {
+    ['/velvet.js?v=1', '/assistant.js?v=1', '/qr-share.js?v=1'].forEach(function (src) {
       var s = document.createElement('script');
       s.src = src;
       document.body.appendChild(s);
