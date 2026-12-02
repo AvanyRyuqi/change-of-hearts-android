@@ -62,6 +62,7 @@ class MainActivity : ComponentActivity() {
             settings.setSupportZoom(false)
             settings.textZoom = 100
             addJavascriptInterface(NativeBridge(this@MainActivity), "AndroidBridge")
+            addJavascriptInterface(QrBridge(this@MainActivity, this), "QrBridge")
             webViewClient = AppWebViewClient()
             webChromeClient = AppChromeClient()
         }
