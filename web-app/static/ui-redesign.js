@@ -286,7 +286,7 @@
   });
 })();
 
-/* ---------- 12. VELVET ROOM LAYER (velvet.css + velvet.js) ----------
+/* ---------- 12. VELVET ROOM LAYER + ASISTEN (velvet.css, velvet.js, assistant.js) ----------
    Dimuat dinamis supaya index.html tidak perlu diubah. Kalau file gagal dimuat,
    UI lama tetap jalan seperti biasa. */
 (function () {
@@ -295,8 +295,10 @@
     l.rel = 'stylesheet';
     l.href = '/velvet.css?v=1';
     document.head.appendChild(l);
-    var s = document.createElement('script');
-    s.src = '/velvet.js?v=1';
-    document.body.appendChild(s);
+    ['/velvet.js?v=1', '/assistant.js?v=1'].forEach(function (src) {
+      var s = document.createElement('script');
+      s.src = src;
+      document.body.appendChild(s);
+    });
   } catch (err) { console.warn('[velvet-loader]', err); }
 })();
